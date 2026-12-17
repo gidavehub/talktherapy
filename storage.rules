@@ -19,6 +19,14 @@ rules_version = '2';
 //    these rules) rather than handing out download URLs.
 //    TODO(security): before public launch, serve credential documents via
 //    Admin-SDK signed URLs with a short expiry.
+//
+// 3. getBlob() is a cross-origin request from the site, so the BUCKET needs a
+//    CORS configuration as well as these rules — without one the browser
+//    throws the answer away, and every private file (applicants' documents,
+//    chat voice notes and photos) silently fails to load. It is
+//    storage.cors.json at the repo root, applied with `gcloud storage buckets
+//    update gs://talk-therapy-509209.firebasestorage.app
+//    --cors-file=storage.cors.json`. It is not deployed by `firebase deploy`.
 
 service firebase.storage {
   match /b/{bucket}/o {

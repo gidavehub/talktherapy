@@ -198,6 +198,10 @@ const consent = {
   recordedAt: NOW,
 };
 
+/** A device's push address, as app/lib/push.ts saves it. */
+const TOKEN_ID = "a".repeat(64);
+const pushToken = { token: "fcm-token-for-this-device", device: "Chrome on Android", updatedAt: NOW };
+
 const CASES = [
   // --- reading a conversation -------------------------------------------
   ["a participant reads their chat", "ALLOW", PATIENT, "get", `${DOCS}/chats/${CHAT}`, chat],
@@ -460,6 +464,30 @@ const CASES = [
   ["rewriting who is in a live call", "DENY", PATIENT, "update",
     `${DOCS}/calls/bk_1`, { participants: [PATIENT, PROVIDER] },
     { participants: [PATIENT, PROVIDER, STRANGER] }],
+
+  // --- push notification addresses ---------------------------------------
+  // One per device, owner only. Nobody else may read where somebody's
+  // notifications go, or point them at their own device.
+  ["saving your own device for notifications", "ALLOW", PATIENT, "create",
+    `${DOCS}/users/${PATIENT}/pushTokens/${TOKEN_ID}`, null, pushToken],
+  ["refreshing your own device's address", "ALLOW", PATIENT, "update",
+    `${DOCS}/users/${PATIENT}/pushTokens/${TOKEN_ID}`, pushToken, { ...pushToken, token: "rotated-token" }],
+  ["reading your own devices", "ALLOW", PATIENT, "get",
+    `${DOCS}/users/${PATIENT}/pushTokens/${TOKEN_ID}`, pushToken],
+  ["removing your own device", "ALLOW", PATIENT, "delete",
+    `${DOCS}/users/${PATIENT}/pushTokens/${TOKEN_ID}`, pushToken],
+  ["adding your device to somebody else's notifications", "DENY", STRANGER, "create",
+    `${DOCS}/users/${PATIENT}/pushTokens/${TOKEN_ID}`, null, pushToken],
+  ["a stranger reading where somebody's notifications go", "DENY", STRANGER, "get",
+    `${DOCS}/users/${PATIENT}/pushTokens/${TOKEN_ID}`, pushToken],
+  ["staff reading where somebody's notifications go", "DENY", ADMIN, "get",
+    `${DOCS}/users/${PATIENT}/pushTokens/${TOKEN_ID}`, pushToken],
+  ["keeping something else in a device's address", "DENY", PATIENT, "create",
+    `${DOCS}/users/${PATIENT}/pushTokens/${TOKEN_ID}`, null, { ...pushToken, note: "anything" }],
+  ["a device address with a time of its own", "DENY", PATIENT, "create",
+    `${DOCS}/users/${PATIENT}/pushTokens/${TOKEN_ID}`, null, { ...pushToken, updatedAt: BACKDATED }],
+  ["a device address under a made-up name", "DENY", PATIENT, "create",
+    `${DOCS}/users/${PATIENT}/pushTokens/short`, null, pushToken],
 
   // --- the consent ledger ------------------------------------------------
   // A consent record is evidence. Its shape is fixed and its time is the

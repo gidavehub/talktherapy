@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { privateFileUrl } from "@/lib/providerApplication-client";
+import { privateFile } from "@/lib/providerApplication-client";
 
 export type PrivateFile =
   | { status: "idle" }
   | { status: "loading" }
-  | { status: "ready"; src: string }
+  | { status: "ready"; src: string; type: string }
   | { status: "failed" };
 
 /**
@@ -22,23 +22,23 @@ export type PrivateFile =
  * chosen is already on screen from their own device.
  */
 export function usePrivateFile(path: string | null, enabled = true): PrivateFile {
-  const [loaded, setLoaded] = useState<{ path: string; src: string | null } | null>(null);
+  const [loaded, setLoaded] = useState<{ path: string; src: string | null; type: string } | null>(null);
 
   useEffect(() => {
     if (!path || !enabled) return;
     let cancelled = false;
     let url: string | null = null;
-    privateFileUrl(path).then(
-      (src) => {
+    privateFile(path).then(
+      ({ url: src, type }) => {
         if (cancelled) {
           URL.revokeObjectURL(src);
           return;
         }
         url = src;
-        setLoaded({ path, src });
+        setLoaded({ path, src, type });
       },
       () => {
-        if (!cancelled) setLoaded({ path, src: null });
+        if (!cancelled) setLoaded({ path, src: null, type: "" });
       },
     );
     return () => {
@@ -55,5 +55,5 @@ export function usePrivateFile(path: string | null, enabled = true): PrivateFile
 
   if (!path || !enabled) return { status: "idle" };
   if (!loaded || loaded.path !== path) return { status: "loading" };
-  return loaded.src ? { status: "ready", src: loaded.src } : { status: "failed" };
+  return loaded.src ? { status: "ready", src: loaded.src, type: loaded.type } : { status: "failed" };
 }

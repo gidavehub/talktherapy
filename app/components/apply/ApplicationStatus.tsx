@@ -9,6 +9,7 @@ import Timeline, { type TimelineItem, type TimelineTone } from "../ui/Timeline";
 import { Alert } from "../ui/Feedback";
 import LogoLoader from "../ui/LogoLoader";
 import { ArchPortrait } from "../ui/Arch";
+import PushNotifications from "../app/PushNotifications";
 import { SPRING_SOFT } from "../motion/primitives";
 import { useApplicant } from "./useApplicant";
 import { useNow } from "@/lib/useNow";
@@ -243,6 +244,15 @@ export default function ApplicationStatus() {
           />
         </div>
       </div>
+
+      {app.status === "submitted" || app.status === "in_review" || app.status === "changes_requested" ? (
+        <PushNotifications
+          variant="prompt"
+          className="mt-10"
+          title="Get a notification when we decide"
+          body="Turn on notifications and this phone or computer will tell you the moment your application is approved, or if we need anything from you. No need to keep checking this page."
+        />
+      ) : null}
 
       <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section className="rounded-[26px] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)] md:p-7">

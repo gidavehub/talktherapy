@@ -83,6 +83,11 @@ function getFirebaseApp(): FirebaseApp {
   return app;
 }
 
+/** The app itself, for the services loaded only when needed (push messaging). */
+export function firebaseApp(): FirebaseApp {
+  return getFirebaseApp();
+}
+
 export function firebaseAuth(): Auth {
   return getAuth(getFirebaseApp());
 }

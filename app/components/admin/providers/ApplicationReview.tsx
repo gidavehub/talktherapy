@@ -17,13 +17,13 @@ import { PageBar } from "../../ui/AppShell";
 import { useAuth } from "../../AuthProvider";
 import StatusBadge from "./StatusBadge";
 import { usePrivateFile } from "../../apply/usePrivateFile";
+import FileViewer, { type ViewerFile } from "../../apply/FileViewer";
 import { useNow } from "@/lib/useNow";
 import {
   REVIEW_CHECKS,
   addReviewNote,
   decideApplication,
   ensureStaffFileAccess,
-  openPrivateFile,
   saveStaffReview,
   watchApplication,
   watchReviewNotes,
@@ -51,7 +51,6 @@ import {
   qualificationLine,
   takeHomeMinor,
   weeklySessions,
-  type ApplicationDocument,
   type HistoryEvent,
   type ProviderApplication,
 } from "@/lib/providerApplication";
@@ -164,7 +163,19 @@ const NO_FILE_ACCESS =
  */
 const NOT_THEIRS = "This is not a file in the applicant's own folder, so it is not shown.";
 
-function PrivateImage({ uid, path, alt, access }: { uid: string; path: string; alt: string; access: FileAccess }) {
+function PrivateImage({
+  uid,
+  path,
+  alt,
+  access,
+  onOpen,
+}: {
+  uid: string;
+  path: string;
+  alt: string;
+  access: FileAccess;
+  onOpen: () => void;
+}) {
   const theirs = isOwnCredentialPath(path, uid);
   const file = usePrivateFile(path, access === "ready" && theirs);
   const src = file.status === "ready" ? file.src : null;
@@ -172,8 +183,10 @@ function PrivateImage({ uid, path, alt, access }: { uid: string; path: string; a
   return (
     <span className="arch relative block aspect-[4/5] w-full max-w-[220px] overflow-hidden rounded-b-3xl bg-[var(--peach)]">
       {src ? (
-        // eslint-disable-next-line @next/next/no-img-element -- a private blob, which next/image cannot fetch
-        <img src={src} alt={alt} className="absolute inset-0 h-full w-full object-cover object-top" />
+        <button type="button" onClick={onOpen} aria-label={`${alt}, full size`} className="absolute inset-0 cursor-zoom-in">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a private blob, which next/image cannot fetch */}
+          <img src={src} alt={alt} className="absolute inset-0 h-full w-full object-cover object-top" />
+        </button>
       ) : failed ? (
         <span className="absolute inset-0 grid place-items-center px-4 text-center text-[12.5px] text-[var(--dark)]">
           {!theirs ? NOT_THEIRS : access === "denied" ? NO_FILE_ACCESS : "Could not load the photo. Reload to try again."}
@@ -204,7 +217,8 @@ export default function ApplicationReview({ uid }: { uid: string }) {
   const [decision, setDecision] = useState<ReviewDecision | null>(null);
   const [message, setMessage] = useState("");
   const [decisionError, setDecisionError] = useState<string | null>(null);
-  const [opening, setOpening] = useState<string | null>(null);
+  /** Which of `viewerFiles` is open in the viewer, if any. */
+  const [viewing, setViewing] = useState<number | null>(null);
   const [workspaceError, setWorkspaceError] = useState(false);
   const [fileAccess, setFileAccess] = useState<FileAccess>("checking");
 
@@ -259,6 +273,16 @@ export default function ApplicationReview({ uid }: { uid: string }) {
     ? Math.floor((now - app.submittedAt) / 86_400_000)
     : null;
   const name = app.personal.displayName || app.personal.legalName || "Applicant";
+  // Everything staff can look at, in the order they check it: the photo, then
+  // each document. Only files in the applicant's own folder (NOT_THEIRS).
+  const viewerFiles: ViewerFile[] = [
+    ...(app.photo.path && isOwnCredentialPath(app.photo.path, uid)
+      ? [{ id: "photo", path: app.photo.path, title: "Photo", subtitle: name }]
+      : []),
+    ...app.documents
+      .filter((doc) => isOwnCredentialPath(doc.path, uid))
+      .map((doc) => ({ id: doc.id, path: doc.path, title: DOC_TYPE_LABELS[doc.type], subtitle: `${doc.name} · ${formatBytes(doc.bytes)}` })),
+  ];
 
   async function decide() {
     if (!decision) return;
@@ -295,8 +319,8 @@ export default function ApplicationReview({ uid }: { uid: string }) {
     }
   }
 
-  async function open(doc: Pick<ApplicationDocument, "id" | "path">) {
-    if (!isOwnCredentialPath(doc.path, uid)) {
+  function open(id: string, path: string) {
+    if (!isOwnCredentialPath(path, uid)) {
       toast.error(NOT_THEIRS);
       return;
     }
@@ -304,14 +328,8 @@ export default function ApplicationReview({ uid }: { uid: string }) {
       toast.error(fileAccess === "checking" ? "Still checking your access — try again in a moment." : NO_FILE_ACCESS);
       return;
     }
-    setOpening(doc.id);
-    try {
-      await openPrivateFile(doc.path);
-    } catch {
-      toast.error("That file could not be opened. Check your connection and try again.");
-    } finally {
-      setOpening(null);
-    }
+    const at = viewerFiles.findIndex((f) => f.id === id);
+    if (at >= 0) setViewing(at);
   }
 
   // Only the one entry that changed: the write merges, so two members of
@@ -552,7 +570,17 @@ export default function ApplicationReview({ uid }: { uid: string }) {
 
         <div className="space-y-6 xl:sticky xl:top-6 xl:self-start">
           <Card title="Photo">
-            {app.photo.path ? <PrivateImage uid={uid} path={app.photo.path} alt={`Photo of ${name}`} access={fileAccess} /> : <p className="text-[14px] text-[var(--muted)]">No photo.</p>}
+            {app.photo.path ? (
+              <PrivateImage
+                uid={uid}
+                path={app.photo.path}
+                alt={`Photo of ${name}`}
+                access={fileAccess}
+                onOpen={() => open("photo", app.photo.path!)}
+              />
+            ) : (
+              <p className="text-[14px] text-[var(--muted)]">No photo.</p>
+            )}
           </Card>
 
           <Card title="Documents" aside={<span className="text-[12.5px] text-[var(--muted)]">{app.documents.length}</span>}>
@@ -570,7 +598,7 @@ export default function ApplicationReview({ uid }: { uid: string }) {
                           {doc.name} · {formatBytes(doc.bytes)}
                         </span>
                       </span>
-                      <Button size="sm" variant="ghost" onClick={() => void open(doc)} loading={opening === doc.id}>
+                      <Button size="sm" variant="ghost" onClick={() => open(doc.id, doc.path)}>
                         View
                       </Button>
                     </div>
@@ -660,6 +688,41 @@ export default function ApplicationReview({ uid }: { uid: string }) {
               </p>
             </div>
           ) : null
+        }
+      />
+
+      <FileViewer
+        files={viewerFiles}
+        index={viewing}
+        onIndex={setViewing}
+        enabled={fileAccess === "ready"}
+        aside={(file) =>
+          file.id === "photo" ? null : (
+            <div role="group" aria-label={`What you made of the ${file.title.toLowerCase()}`} className="flex justify-center gap-2">
+              {(
+                [
+                  ["verified", "Checked"],
+                  ["unclear", "Unclear"],
+                  ["missing", "Wrong"],
+                ] as const
+              ).map(([verdict, label]) => {
+                const on = review.documents[file.id] === verdict;
+                return (
+                  <button
+                    key={verdict}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setVerdict(file.id, verdict)}
+                    className={`h-10 rounded-full px-4 text-[13px] font-medium transition-colors ${
+                      on ? "bg-[var(--cream)] text-[var(--dark)]" : "border border-white/25 text-white hover:bg-white/10"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          )
         }
       />
     </div>

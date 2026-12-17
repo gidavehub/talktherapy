@@ -269,6 +269,13 @@ export async function requestPasswordReset(email: string): Promise<void> {
 }
 
 export async function signOut(): Promise<void> {
+  // This device stops receiving the account's notices first, while the
+  // account can still delete its own push address. Never blocks signing out.
+  const uid = firebaseAuth().currentUser?.uid;
+  if (uid) {
+    const { forgetPushOnSignOut } = await import("./push");
+    await Promise.race([forgetPushOnSignOut(uid), new Promise((resolve) => setTimeout(resolve, 3000))]);
+  }
   await fbSignOut(firebaseAuth());
 }
 

@@ -23,6 +23,19 @@ const nextConfig: NextConfig = {
       { source: "/therapy", destination: "/talk", permanent: false },
     ];
   },
+  // The push worker (public/sw.js) is never cached, so a change to it reaches
+  // everybody on their next visit instead of whenever a cache lets go.
+  async headers() {
+    return [
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+        ],
+      },
+    ];
+  },
   images: {
     // AVIF preserves PNG alpha and gives much better quality-per-byte than
     // the default webp at the same setting. Falls back to webp automatically.

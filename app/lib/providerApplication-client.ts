@@ -242,6 +242,11 @@ export async function deleteStoredFile(path: string): Promise<void> {
  * for one revokes it (usePrivateFile does, for pictures on screen).
  */
 export async function privateFileUrl(path: string): Promise<string> {
+  return (await privateFile(path)).url;
+}
+
+/** privateFileUrl, with the type the file really has — to show a PDF as a PDF and a picture as a picture. */
+export async function privateFile(path: string): Promise<{ url: string; type: string }> {
   const blob = await getBlob(storageRef(firebaseStorage(), path));
   // Only the four types a reviewer is meant to see, whatever the file says it
   // is. The address is on this site, so an HTML page or an SVG opened from it
@@ -250,7 +255,7 @@ export async function privateFileUrl(path: string): Promise<string> {
   // any image/*, are still in people's folders, and a draft can point at them.
   const type = blob.type.split(";")[0].trim().toLowerCase();
   if (!DOC_ACCEPT.includes(type)) throw new Error(`Not a type that is opened here: ${type || "unknown"}`);
-  return URL.createObjectURL(blob.slice(0, blob.size, type));
+  return { url: URL.createObjectURL(blob.slice(0, blob.size, type)), type };
 }
 
 /**

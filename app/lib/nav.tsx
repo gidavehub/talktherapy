@@ -46,13 +46,17 @@ export const PATIENT_NAV: NavItem[] = [
   // take a slot rather than extend the row.
   { href: "/chats", label: "Messages", icon: <IconChat />, primary: true },
   { href: "/talk", label: "TALK", icon: <IconMic />, primary: true },
-  // Took the fifth slot from Settings. A session you have booked is something
-  // you will check; settings is something you change once.
-  { href: "/sessions", label: "Sessions", icon: <IconCalendar />, primary: true },
+  // Back on the bar (2026-12-17). Taken off it once, when onboarding moved to
+  // TALK, and from then on people took it for removed — the pages were all
+  // still there, one menu away. Writing is something people come back to on
+  // their own, so it gets a slot of its own.
+  { href: "/journal", label: "Journal", icon: <IconJournal />, primary: true },
+  // Gave the fifth slot to Journal. The next session is the first thing on
+  // Home (HomeActivity) as soon as there is one, and the full list is here.
+  { href: "/sessions", label: "Sessions", icon: <IconCalendar /> },
   // Useful, but not what the MVP is for — reachable from the menu.
   { href: "/settings/profile", label: "Settings", icon: <IconSettings /> },
   { href: "/mood", label: "Mood", icon: <IconMood /> },
-  { href: "/journal", label: "Journal", icon: <IconJournal /> },
   { href: "/resources", label: "Resources", icon: <IconResources /> },
 ];
 

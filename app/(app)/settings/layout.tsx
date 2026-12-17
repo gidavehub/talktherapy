@@ -3,6 +3,7 @@ import { NavTabs } from "@/components/ui/Tabs";
 const TABS = [
   { href: "/settings/profile", label: "Profile" },
   { href: "/settings/privacy", label: "Privacy" },
+  { href: "/settings/notifications", label: "Notifications" },
   { href: "/settings/data", label: "Your data" },
 ];
 

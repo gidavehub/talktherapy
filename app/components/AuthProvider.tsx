@@ -67,6 +67,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return watchUserDoc(uid, (profile) => setLoaded({ uid, profile }));
   }, [user]);
 
+  // A device that already said yes to notifications keeps its address
+  // current (FCM rotates them). Never asks: asking needs a tap.
+  useEffect(() => {
+    if (!user) return;
+    const uid = user.uid;
+    void import("../lib/push").then(({ syncPushToken }) => syncPushToken(uid)).catch(() => {});
+  }, [user]);
+
   const value = useMemo<AuthState>(() => {
     const profile = loaded && user && loaded.uid === user.uid ? loaded.profile : null;
     const profileLoading = Boolean(user) && loaded?.uid !== user?.uid;

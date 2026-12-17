@@ -105,6 +105,25 @@ service cloud.firestore {
         allow read, write: if isSelf(uid);
       }
 
+      // Where to send this person's push notifications: one document per
+      // device, named by the SHA-256 of its FCM token (app/lib/push.ts).
+      // Owner only. The functions read these to send (functions/src/push.ts)
+      // and remove the ones FCM says have gone; nobody else ever needs one.
+      // Shape pinned, and the time the server's, so this is never a place to
+      // keep anything else.
+      match /pushTokens/{tokenId} {
+        allow read, delete: if isSelf(uid);
+        allow create, update: if isSelf(uid)
+          && tokenId.size() == 64
+          && request.resource.data.keys().hasOnly(['token', 'device', 'updatedAt'])
+          && request.resource.data.token is string
+          && request.resource.data.token.size() > 0
+          && request.resource.data.token.size() <= 4096
+          && request.resource.data.device is string
+          && request.resource.data.device.size() <= 60
+          && request.resource.data.updatedAt == request.time;
+      }
+
       // Append-only consent ledger. Users can see what they agreed to and
       // when; nobody can rewrite history, including them.
       match /consentEvents/{eventId} {

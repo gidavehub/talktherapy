@@ -645,12 +645,22 @@ export function sendFailure(error: unknown): string {
  * `getBlob()` is an authenticated read, so the `chat-media/` rule is actually
  * enforced on every fetch.
  *
- * getBlob is an XHR carrying an Authorization header, so it needs the bucket
- * to answer a CORS preflight. Checked on 2026-10-03: the
- * firebasestorage.googleapis.com endpoint the SDK uses replies to OPTIONS
- * with `Access-Control-Allow-Origin: *` and allows the Authorization header,
- * so this works with no bucket CORS configuration. Worth re-checking if we
- * ever address the bucket through storage.googleapis.com, which does not.
+ * getBlob is a cross-origin XHR carrying an Authorization header, so it needs
+ * CORS twice: the preflight, AND the actual GET. The October note here checked
+ * only the preflight (firebasestorage.googleapis.com answers OPTIONS with
+ * `Access-Control-Allow-Origin: *` by itself) and concluded none was needed.
+ * The GET carries that header only when the BUCKET has a CORS configuration,
+ * and it had none — so until 2026-12-17 every getBlob was refused by the
+ * browser: voice notes and photos from the other person, applicants' files
+ * on the staff side, and (through getDownloadURL, the same kind of request)
+ * provider photos. The configuration is storage.cors.json at the repo root;
+ * apply it with
+ *
+ *   gcloud storage buckets update gs://talk-therapy-509209.firebasestorage.app \
+ *     --cors-file=storage.cors.json
+ *
+ * CORS is not what protects these files — storage.rules is, on the token in
+ * the Authorization header — so the origin list is "*".
  *
  * Callers must revoke the URL they get back; see VoiceNotePlayer.
  */

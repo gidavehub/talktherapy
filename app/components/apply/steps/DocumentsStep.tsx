@@ -7,7 +7,8 @@ import { Dropdown } from "../../ui/Dropdown";
 import { ProgressBar } from "../../ui/Stepper";
 import { IconCheck, IconClose, IconFile, IconTrash } from "../../ui/icons";
 import { SPRING_SOFT } from "../../motion/primitives";
-import { deleteStoredFile, newId, openPrivateFile, uploadDocument } from "@/lib/providerApplication-client";
+import { deleteStoredFile, newId, uploadDocument } from "@/lib/providerApplication-client";
+import FileViewer from "../FileViewer";
 import {
   DOC_ACCEPT,
   DOC_MAX_BYTES,
@@ -47,7 +48,8 @@ export default function DocumentsStep({ uid, value, onChange, problems }: StepPr
   const [type, setType] = useState<DocType | null>(null);
   const nextType: DocType = type ?? (hasId ? (hasQualification ? "reference" : "degree") : "id");
   const [uploading, setUploading] = useState<Uploading[]>([]);
-  const [opening, setOpening] = useState<string | null>(null);
+  /** Which document is open in the viewer, if any. */
+  const [viewing, setViewing] = useState<number | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const room = MAX_DOCUMENTS - value.length - uploading.filter((u) => !u.failed).length;
 
@@ -97,17 +99,6 @@ export default function DocumentsStep({ uid, value, onChange, problems }: StepPr
 
   function retype(doc: ApplicationDocument, type: DocType) {
     void commit(latest.current.map((d) => (d.id === doc.id ? { ...d, type } : d)));
-  }
-
-  async function open(doc: ApplicationDocument) {
-    setOpening(doc.id);
-    try {
-      await openPrivateFile(doc.path);
-    } catch {
-      setNotice("That document could not be opened. Check your connection and try again.");
-    } finally {
-      setOpening(null);
-    }
   }
 
   return (
@@ -214,11 +205,10 @@ export default function DocumentsStep({ uid, value, onChange, problems }: StepPr
                   />
                   <button
                     type="button"
-                    onClick={() => void open(doc)}
-                    disabled={opening === doc.id}
-                    className="h-11 shrink-0 rounded-full px-3.5 text-[13px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--sand)] disabled:opacity-50"
+                    onClick={() => setViewing(i)}
+                    className="h-11 shrink-0 rounded-full px-3.5 text-[13px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--sand)]"
                   >
-                    {opening === doc.id ? "Opening…" : "View"}
+                    View
                   </button>
                   <button
                     type="button"
@@ -241,6 +231,12 @@ export default function DocumentsStep({ uid, value, onChange, problems }: StepPr
           {[problems.id, problems.qualification].filter(Boolean).join(" ")}
         </p>
       ) : null}
+
+      <FileViewer
+        files={value.map((doc) => ({ id: doc.id, path: doc.path, title: DOC_TYPE_LABELS[doc.type], subtitle: doc.name }))}
+        index={viewing}
+        onIndex={setViewing}
+      />
     </div>
   );
 }

@@ -52,6 +52,8 @@ export function deletionPlan(uid: string): DeletionPlan | null {
       // for an account staff removed, which skips that step.
       `users/${uid}/moodEntries`,
       `users/${uid}/journalEntries`,
+      // Where their push notifications went — one address per device.
+      `users/${uid}/pushTokens`,
       // "Signed in now" and the day, week and month markers under it.
       `presence/${uid}`,
       // The application (ID, licence and contact details) and staff's working
