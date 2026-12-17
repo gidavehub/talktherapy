@@ -12,11 +12,11 @@
           "sha256": "f4d4726d172c6c96720cd81beebf4b0a7227a9c06e255cf4cb784fc55b8e467b"
         },
         "wo": {
-          "src": "/voice/onboarding/welcome.wo.2a79ea92fb.mp3",
-          "text": "Dalal ak jàmm ci TALK.",
-          "seconds": 2.17,
-          "bytes": 13392,
-          "sha256": "2a79ea92fb0eba25ac1d88da08c477b7291b395cd4997a985ef7619a30d096eb",
+          "src": "/voice/onboarding/welcome.wo.030a9e2911.mp3",
+          "text": "Dalal ak jamm ci TALK.",
+          "seconds": 2.77,
+          "bytes": 16992,
+          "sha256": "030a9e2911a179a4300107d8a50639e994a5568589e2b62f146feca7f16b9504",
           "draft": true
         }
       }
@@ -32,11 +32,11 @@
           "sha256": "0a9e38f2aa9b0c0a59ae6e0ad0d6b06718b3a71ac55e2057e1375c7afff96a2e"
         },
         "wo": {
-          "src": "/voice/onboarding/sign-in.wo.c6e209c3d6.mp3",
-          "text": "Ngir tàmbli ab session ak nun, bu la neexee sign in.",
-          "seconds": 3.98,
-          "bytes": 24192,
-          "sha256": "c6e209c3d615ef37fb1d7a266721541a1d4057b90e39dca850b14113d7361491",
+          "src": "/voice/onboarding/sign-in.wo.23812f84fd.mp3",
+          "text": "Ngir tambali ab session ak nun, bu la neexee sign in.",
+          "seconds": 3.89,
+          "bytes": 23760,
+          "sha256": "23812f84fd422a351b44985018e9a95dd1a9c13326ea47d4ad5ae5da79803ce0",
           "draft": true
         }
       }
@@ -52,11 +52,11 @@
           "sha256": "3d9bb585c3c5925364616af807ddc9b74eb0f67b7fe774ee5073bfdbfbb7a009"
         },
         "wo": {
-          "src": "/voice/onboarding/how.wo.3d05dfc95a.mp3",
-          "text": "Mën nga jëfandikoo sa email, walla Google.",
-          "seconds": 3.91,
-          "bytes": 23760,
-          "sha256": "3d05dfc95aea42f6cbdb980cb8b653a0c35f49634e92293888e669c6d2ad104e",
+          "src": "/voice/onboarding/how.wo.0665739d3d.mp3",
+          "text": "Men nga jefandikoo sa email, walla Google.",
+          "seconds": 3.04,
+          "bytes": 18576,
+          "sha256": "0665739d3d170c51bcc05856ab64d7178bd2efa79499a6edc14540d3e50bdc0a",
           "draft": true
         }
       }
@@ -72,11 +72,11 @@
           "sha256": "cd06ab97f2386adb83fb24bd3f20883642d5bd0b30c244570dc3330a8b35e849"
         },
         "wo": {
-          "src": "/voice/onboarding/price.wo.35eb36d5f3.mp3",
-          "text": "Ngir nu wéy, consultation bi two hundred dalasi la.",
-          "seconds": 4.35,
-          "bytes": 26496,
-          "sha256": "35eb36d5f3296e706fa7b06a10277a0cce1106e3d6b9a86cd3d181be92704af5",
+          "src": "/voice/onboarding/price.wo.22c348bbcb.mp3",
+          "text": "Ngir nu wey, consultation bi two hundred dalasi la.",
+          "seconds": 3.72,
+          "bytes": 22752,
+          "sha256": "22c348bbcb81dd0a0424c503402abd6ba0c36cc90fa6a61b6db556123c01ac31",
           "draft": true
         }
       }
@@ -92,11 +92,11 @@
           "sha256": "9970cd3998d4eefeaceb8f88023cbf1097a3d2c439311bb56fad108e9260f88e"
         },
         "wo": {
-          "src": "/voice/onboarding/why.wo.ff30f683e7.mp3",
-          "text": "Consultation bi njëkk dina ma dimbali ma xam li ngay dundu, ngir ma man la wutalaal provider bi baax te war la dimbali.",
-          "seconds": 9.11,
-          "bytes": 55008,
-          "sha256": "ff30f683e7289e5b4d8b2ce39692ec29d82303dd97cd1162865a4c7858970f97",
+          "src": "/voice/onboarding/why.wo.3a58a49125.mp3",
+          "text": "Consultation bi njekk dina ma dimbali ma xam li ngay dundu, ngir ma man la wutalaal provider bi baax te war la dimbali.",
+          "seconds": 8.33,
+          "bytes": 50256,
+          "sha256": "3a58a49125385d9ae43e5336bd387bd3356d6da68d1771f56cba6df4a9e46b6c",
           "draft": true
         }
       }
@@ -112,11 +112,11 @@
           "sha256": "29c568dde753b22a9d4d3b8f19467222e58b88467e33f5e53df0a621516f1c78"
         },
         "wo": {
-          "src": "/voice/onboarding/pay-how.wo.886de53ec3.mp3",
-          "text": "Bësal Pay, daldi tànn Wave walla sa card. Confirm ko ci sa phone, nga dellusi fi.",
+          "src": "/voice/onboarding/pay-how.wo.8beaa0332e.mp3",
+          "text": "Besal Pay, daldi tann Wave walla sa card. Confirm ko ci sa phone, nga dellusi fi.",
           "seconds": 6.37,
           "bytes": 38592,
-          "sha256": "886de53ec3f52d90a8b14aaaa3b40ce8a47c4267c7e48a188fb79b6b9d3d683a",
+          "sha256": "8beaa0332e2dd6a08211ab4329958408d77e10e4f8959bf63d051978fe643cbe",
           "draft": true
         }
       }
@@ -132,11 +132,11 @@
           "sha256": "bb99bed0d237af8b586ccd3f59e2cbf35aad015cf50c5fc8eca9e47428e65227"
         },
         "wo": {
-          "src": "/voice/onboarding/more-price.wo.0685b9d513.mp3",
-          "text": "Dalal jàmm. Ngir nu waxtaanaat, session bi five hundred dalasi la, ci twenty minutes.",
-          "seconds": 9.59,
-          "bytes": 57888,
-          "sha256": "0685b9d5138476e9bf74f7bef319f8c65c4434930094cf7545c2526a2334ec4b",
+          "src": "/voice/onboarding/more-price.wo.63fd424752.mp3",
+          "text": "Dalal jamm. Ngir nu waxtaanaat, session bi five hundred dalasi la, ci twenty minutes.",
+          "seconds": 8.41,
+          "bytes": 50832,
+          "sha256": "63fd4247527df1c3cafa3c5748cf74f413f9534b5db9c2ed7760f53d1f9080c4",
           "draft": true
         }
       }
@@ -152,11 +152,11 @@
           "sha256": "f6f1e672b1779fa3bce8359a554a0f255b53dc5abcab12f8940c7c90ce3dfcb6"
         },
         "wo": {
-          "src": "/voice/onboarding/more-why.wo.cee358f7a7.mp3",
-          "text": "Sa consultation bu njëkk bi jeex na. Waxtu wii, yaw rekk la, ngir nga wax li nekk ci sa xel, ndànk-ndànk.",
-          "seconds": 11.17,
-          "bytes": 67392,
-          "sha256": "cee358f7a78aa1282e0c5628075e3c43cb83cae0f42d10caf86209bff83a1e9e",
+          "src": "/voice/onboarding/more-why.wo.d8195f1774.mp3",
+          "text": "Sa consultation bu njekk bi jeex na. Waxtu wii, yaw rekk la, ngir nga wax li nekk ci sa xel, ndank-ndank.",
+          "seconds": 9.03,
+          "bytes": 54576,
+          "sha256": "d8195f1774d36eec9b1e1e365e744bd4e34906f8e092604dd60dacb0fbf4f6fb",
           "draft": true
         }
       }
@@ -172,11 +172,11 @@
           "sha256": "e5c16ed1ea55e5eb4245c6df1f6630ae0a3da11eb76837cee8495c6b47441336"
         },
         "wo": {
-          "src": "/voice/onboarding/paid.wo.787491dc00.mp3",
-          "text": "Jërëjëf. Léegi, nanu tàmbli.",
-          "seconds": 3.23,
-          "bytes": 19728,
-          "sha256": "787491dc000f66069cae5e88f43c048fd33a41dd2bbd4deae7361d9d25984ef9",
+          "src": "/voice/onboarding/paid.wo.fd8be0514e.mp3",
+          "text": "Jerejef. Leegi, nanu tambali.",
+          "seconds": 2.94,
+          "bytes": 18000,
+          "sha256": "fd8be0514ee22de5cdcb89e2570f61c3588511db7763c449d9bd8d643813220b",
           "draft": true
         }
       }
@@ -187,16 +187,16 @@
         "en": {
           "src": "/voice/onboarding/welcome-back.en.50f8c34f42.mp3",
           "text": "Welcome back. Let us carry on.",
-          "seconds": 3.64,
-          "bytes": 22176,
+          "seconds": 2.93,
+          "bytes": 18000,
           "sha256": "50f8c34f4288ede831641f4502d55889b292f39c143d0d24b3fc60cdc0709dd8"
         },
         "wo": {
-          "src": "/voice/onboarding/welcome-back.wo.d5c093c319.mp3",
-          "text": "Dalal jàmm. Nan wéy.",
-          "seconds": 2.72,
-          "bytes": 16704,
-          "sha256": "d5c093c3190c2ee65e7263819f3a66775f6b62da0d0239f49591a81b1b6e4864",
+          "src": "/voice/onboarding/welcome-back.wo.d16d90aebc.mp3",
+          "text": "Dalal jamm. Nan wey.",
+          "seconds": 2.7,
+          "bytes": 16560,
+          "sha256": "d16d90aebc1ee72b5b87bc945593e2aede62ab4a4a5b65aae5931a7b7c70f90a",
           "draft": true
         }
       }
@@ -212,11 +212,11 @@
           "sha256": "5d7580a082a225763c4f359ae334d0b48eeb6165eee2efc4fbd28088ac585849"
         },
         "wo": {
-          "src": "/voice/onboarding/crisis-call.wo.e6abe731d0.mp3",
-          "text": "Su fekkee yaa ngi ci danger léegi, woo one-one-seven ngir police, walla one-one-six ngir ambulance.",
-          "seconds": 6.98,
-          "bytes": 42192,
-          "sha256": "e6abe731d017d526fd78f6972236027915fabd988868671cfbebbfe213c6c29b",
+          "src": "/voice/onboarding/crisis-call.wo.3e2dba4443.mp3",
+          "text": "Su fekkee yaa ngi ci danger leegi, woo one-one-seven ngir police, walla one-one-six ngir ambulance.",
+          "seconds": 8.09,
+          "bytes": 48960,
+          "sha256": "3e2dba4443d1f37965b3267bdc6bb12c8b1d9c01a09004812aff7bca2150374e",
           "draft": true
         }
       }
@@ -232,11 +232,11 @@
           "sha256": "0bc1fe415a3f22b9a48cbfbbd5dc1e1b422faad4ba48ac9eafe2a5455e37c75b"
         },
         "wo": {
-          "src": "/voice/onboarding/crisis-fire.wo.e89efb76d6.mp3",
-          "text": "Su dee lak-lak walla accident, woowalleen one-one-eight. Woté yii amuñu fay.",
-          "seconds": 7.29,
-          "bytes": 44064,
-          "sha256": "e89efb76d6c73c276e3a6e7a2dc5eb1d674ba578b3d0327b4c24180e8b625f16",
+          "src": "/voice/onboarding/crisis-fire.wo.d5b6cc0088.mp3",
+          "text": "Su dee lak-lak walla accident, woowalleen one-one-eight. Wote yii amuñu fay.",
+          "seconds": 7.42,
+          "bytes": 44928,
+          "sha256": "d5b6cc0088d767a221b57f774d12848f365061b8a8013a8abf849d900b99c81c",
           "draft": true
         }
       }
@@ -252,11 +252,11 @@
           "sha256": "082f42af4cd21617f7676a9ad2eb9b3cd2fdded232329bb0372a4730d3ac4969"
         },
         "wo": {
-          "src": "/voice/onboarding/crisis-young.wo.a7aec82970.mp3",
-          "text": "Soo amagul eighteen, waxal tey ak mag boo wóolu: sa parent, sa teacher, walla health worker.",
-          "seconds": 9.01,
-          "bytes": 54432,
-          "sha256": "a7aec82970e177baf729f85333afef4b32aff4418dd8dca140441191a61b82d0",
+          "src": "/voice/onboarding/crisis-young.wo.54247f23b0.mp3",
+          "text": "Soo amagul eighteen, waxal tey ak mag boo woolu: sa parent, sa teacher, walla health worker.",
+          "seconds": 8.5,
+          "bytes": 51408,
+          "sha256": "54247f23b05307c3a19d946b87d847d72bce88cad9c71d33e5c25bfc36440d5b",
           "draft": true
         }
       }
@@ -272,11 +272,11 @@
           "sha256": "d0ab39b8af88609131e983f56d2fedbac2558205096ab85122c08fc7320ee8bb"
         },
         "wo": {
-          "src": "/voice/onboarding/crisis-alone.wo.1fd554bbf0.mp3",
-          "text": "Doo war a yenu lii yaw rekk. Wax ko benn nit mooy li gën a jafe yenn saa yi, te moo gën a am njariñ.",
-          "seconds": 7.91,
-          "bytes": 47808,
-          "sha256": "1fd554bbf0da2ead2137b80260b386cc5e23fdb1568d4ff756940ac7183f0916",
+          "src": "/voice/onboarding/crisis-alone.wo.4fc59858b4.mp3",
+          "text": "Doo war a yenu lii yaw rekk. Wax ko benn nit mooy li gen a jafe yenn saa yi, te moo gen a am njariñ.",
+          "seconds": 7.32,
+          "bytes": 44208,
+          "sha256": "4fc59858b440533f7e364bfa55628420aead56c089c758e82d7d5e76589c9459",
           "draft": true
         }
       }

@@ -56,7 +56,17 @@ const FRENCH_IN_WOLOF = [
   // French numbers: Gambians say them in English.
   /\b(deux|trois|quatre|cinq|sept|huit|neuf|dix|onze|douze|quinze|vingt|trente|cent|cents|mille)\b/i,
 ];
+/**
+ * Gambian spelling: Gambians write Wolof without the Senegalese accent marks
+ * (jerejef, leegi — not jërëjëf, léegi). A line spelled the Senegalese way is
+ * shown on the landing page as it is written, so it is refused here too.
+ */
+const SENEGALESE_SPELLING = /[àáéèëóò]/i;
+
 function assertGambianWolof(id, text) {
+  if (SENEGALESE_SPELLING.test(text)) {
+    throw new Error(`${id}: Wolof spelled the Senegalese way (${text.match(/\S*[àáéèëóò]\S*/gi).join(", ")}). Write it the Gambian way, without accent marks.`);
+  }
   const hit = FRENCH_IN_WOLOF.find((re) => re.test(text));
   if (hit) throw new Error(`"${id}" Wolof has a French word (${text.match(hit)[0]}): "${text}". Use the Wolof or the English a Gambian would say.`);
 }

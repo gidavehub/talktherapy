@@ -42,7 +42,7 @@ console.log("Asked after the language, in that language");
   const wolof = await greet({ mode: "intake", intake: intake({ language: "wolof" }), consented: false });
   check(wolof.awaitingConsent === true, "then the consent");
   check(/AI/.test(wolof.reply) && /provider/.test(wolof.reply) && /Bala nu/.test(wolof.reply), `in Wolof, the fixed text: ${wolof.reply.slice(0, 60)}…`);
-  check(wolof.consentVersion === "2026-10-wolof-draft", `marked as a draft translation (${wolof.consentVersion})`);
+  check(wolof.consentVersion === "2026-12-wolof-draft", `marked as a draft translation (${wolof.consentVersion})`);
   check(
     (wolof.choices ?? []).map((c) => c.id).join() === "consent-yes,consent-no",
     `Yes and No as buttons: ${(wolof.choices ?? []).map((c) => c.label).join(" / ")}`,

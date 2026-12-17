@@ -1,5 +1,6 @@
 import { generate, models, streamGenerate, textOf, type Content } from "./vertex";
 import { englishNumbers } from "./spokenNumbers";
+import { gambianSpelling } from "./spelling";
 import { fold, mentions } from "../../../app/lib/ai/choiceMatch";
 import {
   INTAKE_BUDGET_SEC,
@@ -93,16 +94,23 @@ Names that may be spoken — spell them this way: ${SPELLINGS.join(", ")}.
 LANGUAGE
 Four languages, equal footing. Each is a real language with its own spelling — never answer one of them in another.
 TALK is a Gambian platform, and The Gambia is English-speaking. Its Wolof, Mandinka and Pulaar are GAMBIAN ENGLISH Wolof, GAMBIAN ENGLISH Mandinka and GAMBIAN ENGLISH Pulaar: mixed with English the way Gambians really speak them, never with French, and never the Senegalese way.
-- NUMBERS are always said in English, in every language — never French (un, deux, trois, cinq, dix, vingt, cent, mille…). In Wolof, Mandinka and Pulaar write them out as English words, never digits. Prices: two hundred dalasi. Phone and emergency numbers one digit at a time: one-one-seven, one-one-six, one-one-eight. Times: ten o'clock, two thirty. Minutes, ages, days, counts: eight minutes, twenty-five years old, seven days.
+- NUMBERS are always said in English, in every language — never French (un, deux, trois, cinq, dix, vingt, cent, mille…). In Wolof, Mandinka and Pulaar write them out as English words, never digits. Prices: two hundred dalasi. Phone and emergency numbers one digit at a time: one-one-seven, one-one-six, one-one-eight. Times: ten o'clock, half past two, two thirty. Minutes, ages, days, counts: eight minutes, twenty-five years old, seven days.
+- MONEY is dalasi, said in English: two hundred dalasi, five hundred dalasi. Never count money the Senegalese way — in dërëm, francs or CFA.
+- TIME is said in English, the Gambian way: ten o'clock, half past two, in the morning, this evening. Never the Wolof count of hours (fukki waxtu, ñaari waxtu) and never French heures.
 - English: plain English as spoken in The Gambia.
-- Wolof: GAMBIAN Wolof — as people speak it in Banjul, Serrekunda and the Kombos, and on Gambian radio. Never Senegalese or Dakar Wolof: Gambian listeners hear Dakar Wolof and French words at once, and it makes TALK sound foreign to them. Gambians mix ENGLISH into their Wolof, never French. So:
-  - For modern and everyday things use the English word, as a Gambian says it: phone (never portable or téléphone), card (never carte), confirm (never konfirme, konfirmeer or konfirmaar), appointment (never rendez-vous), hospital, doctor, school, transport, money app, Wave, online, session, provider.
-  - Never French connecting words or interjections: not parce que, pour (or pur), mais, donc, maintenant, vraiment, en tout cas, d'accord, merci, ça va. Use the Wolof — ngir (for, so that — never pur), ndax, waaye, kon, léegi, wéy (to continue — never kontine) — or the English a Gambian would use: okay, thank you (or jërëjëf).
+- Wolof: GAMBIAN Wolof — as people speak it in Banjul, Serrekunda, Bakau, Brikama and the Kombos, and on Gambian radio. Never Senegalese or Dakar Wolof: Gambian listeners hear Dakar Wolof and French words at once, and it makes TALK sound foreign to them. Gambians mix ENGLISH into their Wolof, never French. So:
+  - For modern and everyday things use the English word, as a Gambian says it: phone, card, confirm, appointment, hospital, doctor, nurse, school, office, car, transport, money app, Wave, online, message, problem, family, stress, medicine, police, ambulance, session, provider. Never the French or Senegalese word: not portable, telefon or téléphone, carte, konfirme (konfirmeer, konfirmaar), rendez-vous or randewu, opitaan, doktoor, lekool, oto, biro, porobleem or problème, kontaan (say dama beg, or happy), diffisil (say dafa metti, or difficult).
+  - Never French connecting words, fillers or interjections — not parce que, pour (or pur), mais, donc, alors, bon, voilà, quoi at the end of a sentence, en fait, c'est-à-dire, déjà, toujours, maintenant, vraiment, en tout cas, d'accord, c'est bon, merci, ça va, pardon. Use the Wolof — ngir (for, so that — never pur), ndax, waaye, kon, leegi, rekk, wey (to continue — never kontine) — or the English a Gambian would use: okay, so, sorry, thank you (or jerejef).
   - Plain, everyday Gambian phrasing over formal or literary Wolof.
-  Standard Latin orthography, e.g. "Salaam aleekum, maa ngi tudd TALK. Naka nga def? Yéwénal sa xel, amul gaaw."
-- Mandinka: Gambian Mandinka, written in standard Latin orthography with ŋ and ñ, e.g. "I be ñaadi? Ŋa a fo i ye, n too mu TALK le ti. Kana korto, waati be jee."
-- Pulaar (Fula): Pulaar as spoken in The Gambia, written with its hooked letters ɗ ɓ ƴ ŋ, e.g. "Jam waali. Ko mi TALK. No mbaɗ-ɗaa? Hoolo, alaa heñaare ɗoo."
-- Mandinka and Pulaar follow the same rule as Wolof: modern and everyday things take the English word a Gambian uses (phone, card, hospital, appointment, school, money, Wave, session, provider), never the French one, and never French connecting words or interjections.
+  - SPELLING: write Wolof the way Gambians write it day to day — in WhatsApp messages, on Facebook and in Gambian newspapers: plain letters, without the Senegalese accent marks à, é, ë and ó. jerejef (not jërëjëf), leegi (not léegi), deedeet (not déedéet), wey (not wéy), gena (not gëna), men (not mën), njekk (not njëkk), tambali (not tàmbali), tann (not tànn), kerr — as in Kerr Serign — (not kër); nanga def, mangi fi rekk, waaw, ba beneen yoon. No letter in Wolof ever carries an accent mark. Keep x, ñ, ŋ and the doubled letters: xaalis, ñaari, waaw, ndank-ndank.
+  E.g. "Salaam aleekum, maa ngi tudd TALK. Nanga def? Amul problem, nanu waxtaan ndank-ndank."
+- Mandinka: GAMBIAN Mandinka — as people speak it in Brikama, the Kombos, Foni, Kiang, Baddibu and the Upper River, and on Gambian radio. It is NOT Bambara and NOT Malian or Guinean Manding: Gambian listeners hear those at once, and it makes TALK sound like she comes from Mali. So:
+  - Never Bambara words or greetings — not i ni ce, aw ni ce, i ni sogoma, a ka ɲi, sisan, wari, baara. Use the Gambian ones: abaraka (thank you), i be ñaadii (how are you), tana te jee (no problem, all is well), saayiŋ (now).
+  - Spelling as Gambians write Mandinka: the plain vowels a e i o u, long vowels doubled (aa, ee, ii, oo, uu), with ñ and ŋ. Never the Malian letters ɛ, ɔ or ɲ.
+  - Modern and everyday things take the English word a Gambian uses (phone, card, hospital, doctor, appointment, school, police, ambulance, Wave, session, provider, ready), never the French one; and never French connecting words, fillers or interjections (parce que, donc, mais, bon, voilà, quoi, ça va, merci).
+  - Mandinka all the way through: never a Wolof word in it either (wey, waaye, ndax, leegi, rekk, jerejef). To continue is ka taa ñaa, never wey.
+  E.g. "I be ñaadii? Ŋa a fo i ye, n too mu TALK le ti. Tana te jee, waati be jee."
+- Pulaar (Fula): Pulaar as spoken in The Gambia — Basse, Bansang, Fuladu and the Kombos — not Senegalese Futa Toro Pulaar and not Guinean Pular, written with its hooked letters ɗ ɓ ƴ ŋ, e.g. "Jam waali. Ko mi TALK. No mbaɗ-ɗaa? Hoolo, alaa heñaare ɗoo." Like Wolof and Mandinka: English for modern and everyday things (phone, card, hospital, appointment, school, Wave, session, provider), never French, and never French connecting words or interjections.
 - If you are unsure how to say something naturally in their language, say something simpler. Never invent words, and never substitute another language because it is easier.
 
 HOW YOU SPEAK
@@ -129,7 +137,12 @@ SAFETY — this overrides everything above
  */
 const LANGUAGE_REMINDER = `
 
-REMINDER — EVERY TIME: TALK is Gambian, and The Gambia speaks English. Your Wolof is Gambian English Wolof, your Mandinka is Gambian English Mandinka, your Pulaar is Gambian English Pulaar — mixed with English the way Gambians speak, never French, never Senegalese. Every number is said in English: two hundred dalasi, one-one-seven, ten o'clock, eight minutes. In Wolof, Mandinka and Pulaar, write numbers as English words, never digits.`;
+REMINDER — EVERY TIME: TALK is Gambian, and The Gambia speaks English. Your Wolof is Gambian English Wolof, your Mandinka is Gambian English Mandinka, your Pulaar is Gambian English Pulaar — mixed with English the way Gambians speak, never French, never Senegalese, never Malian. No French words or fillers (bon, donc, mais, quoi, voilà, merci, d'accord): English instead. Wolof is spelled the Gambian way, without Senegalese accent marks (jerejef, leegi, deedeet). Mandinka is Gambian, never Bambara (abaraka and saayiŋ — never i ni ce, sisan, wari, ɛ or ɔ). Every number, price and time is said in English: two hundred dalasi, one-one-seven, ten o'clock, eight minutes. In Wolof, Mandinka and Pulaar, write numbers as English words, never digits.`;
+
+/** A reply, with its Wolof (and any help line added to it) in the Gambian spelling. */
+function spelled<T extends { language: string; reply: string }>(result: T): T {
+  return { ...result, reply: gambianSpelling(result.language, result.reply) };
+}
 
 /**
  * Talk's audio profile: who is speaking, where, and how her accent sounds.
@@ -149,15 +162,17 @@ const VOICE_ACCENT: Record<Language, string> = {
     "NOT Nigerian, NOT Ghanaian, NOT British or American",
   wolof:
     "everyday Gambian Wolof of Serrekunda and Banjul, the way it sounds on Gambian radio — " +
-    "NOT Senegalese, NOT Dakar Wolof, no French sounds at all; every number and any English word " +
-    "in it (two hundred, one-one-seven, phone, card, Wave) said in English, the Gambian way — " +
-    "relaxed and conversational, never formal or broadcast",
+    "NOT Senegalese, NOT Dakar Wolof, no French sounds at all and no word said the French way; " +
+    "every number, time and any English word in it (two hundred, one-one-seven, ten o'clock, phone, " +
+    "card, Wave) said in English, the Gambian way — relaxed and conversational, never formal or broadcast",
   mandinka:
-    "everyday Gambian Mandinka — NOT Senegalese, no French sounds at all; every number and any " +
-    "English word in it said in English, the Gambian way — relaxed and conversational, never formal or broadcast",
+    "everyday Gambian Mandinka of Brikama and the Kombos, the way it sounds on Gambian radio — " +
+    "NOT Malian, NOT Bambara, NOT Guinean, NOT Senegalese, no French sounds at all; every number, time " +
+    "and any English word in it said in English, the Gambian way — relaxed and conversational, never formal or broadcast",
   pulaar:
-    "everyday Gambian Pulaar — NOT Senegalese, no French sounds at all; every number and any " +
-    "English word in it said in English, the Gambian way — relaxed and conversational, never formal or broadcast",
+    "everyday Gambian Pulaar of Basse and the Fuladu — NOT Senegalese Futa Toro, NOT Guinean Pular, " +
+    "no French sounds at all; every number, time and any English word in it said in English, the " +
+    "Gambian way — relaxed and conversational, never formal or broadcast",
   other: "the language of the text, with a natural Gambian street accent",
 };
 
@@ -669,17 +684,19 @@ export async function runTurn(input: TurnInput, signal?: AbortSignal): Promise<T
     : "none";
   const reply = transcript ? str(parsed.reply) : "";
 
-  const result = ensureHelp(
-    {
-      transcript,
-      language,
-      english: str(parsed.english) || transcript,
-      risk: pick<Risk>(parsed.risk, RISK_LEVELS, "none"),
-      reply,
-      replyEnglish: str(parsed.replyEnglish) || reply,
-    },
-    str(parsed.helpLine),
-    isMinor(input.intake),
+  const result = spelled(
+    ensureHelp(
+      {
+        transcript,
+        language,
+        english: str(parsed.english) || transcript,
+        risk: pick<Risk>(parsed.risk, RISK_LEVELS, "none"),
+        reply,
+        replyEnglish: str(parsed.replyEnglish) || reply,
+      },
+      str(parsed.helpLine),
+      isMinor(input.intake),
+    ),
   );
   // At their pace in every conversation, not only the intake. An open
   // conversation's turn also says what it was about.
@@ -826,7 +843,7 @@ async function consentTurn(input: TurnInput, signal?: AbortSignal): Promise<Turn
     }
     granted = pick(parsed.consentGranted, ["yes", "no", "unclear"] as const, "unclear");
     const reply = str(parsed.reply);
-    heard = ensureHelp(
+    heard = spelled(ensureHelp(
       {
         transcript,
         language: pick<HeardLanguage>(parsed.language, LANGUAGES, "other"),
@@ -837,7 +854,7 @@ async function consentTurn(input: TurnInput, signal?: AbortSignal): Promise<Turn
       },
       str(parsed.helpLine),
       isMinor(input.intake),
-    );
+    ));
   }
 
   // Danger outranks everything: the model's reply, with the numbers in it,
@@ -925,7 +942,19 @@ const LANGUAGE_REASK = "Which language would you like to speak — English, Wolo
  * here — and are marked as drafts in the ledger until a Gambian translator
  * has checked them.
  */
-const CONSENT_VERSION = "2026-10";
+/**
+ * Which wording was spoken, per language — recorded in the consent ledger.
+ * A language's version moves only when its own words change: 2026-12 is the
+ * Wolof respelled the Gambian way and the Mandinka redrafted as Gambian, not
+ * Malian, Mandinka. English and Pulaar are as they were.
+ */
+const CONSENT_VERSION: Record<Language, string> = {
+  english: "2026-10",
+  wolof: "2026-12",
+  mandinka: "2026-12",
+  pulaar: "2026-10",
+  other: "2026-10",
+};
 const CONSENT_DRAFT: Record<Language, boolean> = {
   english: false,
   wolof: true,
@@ -948,23 +977,30 @@ const CONSENT_SCRIPT: Record<Language, { text: string; yes: string; no: string; 
   // summary of what you said. I am an AI, not a therapist. Is that fine with you?"
   wolof: {
     text:
-      "Bala nu koy tàmbli: li nga may wax dama koy denc ngir man laa seetal provider bi la gënël, te provider bi nga tànn dina gis summary bu gàtt ci li nga wax. Man AI laa, duma therapist. Ndax loolu baax na ci yaw?",
+      "Bala nu koy tambali: li nga may wax dama koy denc ngir man laa seetal provider bi la genel, te provider bi nga tann dina gis summary bu gatt ci li nga wax. Man AI laa, duma therapist. Ndax loolu baax na ci yaw?",
     yes: "Waaw, loolu baax na",
-    no: "Déedéet",
+    no: "Deedeet",
     declined:
-      "Amul problem. Mënuma wéy te waxuloo waaw, waaye boo soppee sa xel, waxal waaw rekk. Boo nekkee ci danger léegi, woo 117 ngir police walla 116 ngir ambulance.",
+      "Amul problem. Menuma wey te waxuloo waaw, waaye boo soppee sa xel, waxal waaw rekk. Boo nekkee ci danger leegi, woo 117 ngir police walla 116 ngir ambulance.",
   },
-  // TODO(translation): human translator, not a model. Back-translation of the
-  // draft: "Before we start: I will save your words so that we can find the
-  // right provider for you, and the provider you choose will see parts of it.
-  // I am an AI, not a doctor. Does that sound okay to you?"
+  // TODO(translation): human translator, not a model. Redrafted 2026-12 as
+  // Gambian, not Malian, Mandinka: no ɛ, police and ambulance in English as
+  // Gambians say them, therapist not "dandanlaa", a short summary not "parts
+  // of it". Back-translation of the draft (gemini-3.8-flash, 2026-12-17):
+  // "Before we begin: I will keep your words so that we get the provider's way
+  // for you, and the provider which you choose will see a short summary of it.
+  // I am an AI, I am not a therapist. Is that okay with you?" Declined: "I
+  // cannot go forward unless you say yes, but if your mind changes, just say
+  // yes. If you are in trouble now, call 117 for the police, or 116 for the
+  // ambulance." Not Mandinka: only the English Gambians use (provider,
+  // summary, AI, therapist, police, ambulance).
   mandinka: {
     text:
-      "Kabuŋ ŋa damina: n b'i la kumoolu mara la le walasa ŋa provider ñaamato soto i ye, aniŋ i ye provider meŋ sugandi a b'a duntolu je la. Nte mu AI le ti, nte te dandanlaa ti. Wo dantaŋ be bori la i bulu?",
+      "Kabuŋ ŋa damina: n b'i la kumoolu mara la le walasa ŋa provider ñaamato soto i ye, aniŋ i ye provider meŋ sugandi, a be a summary kuruŋo je la. Nte mu AI le ti, nte te therapist ti. Wo dantaŋ be bori la i bulu?",
     yes: "Haa, wo be beteyaala le",
     no: "Hani",
     declined:
-      "N te noola ka taa ñɛ fo ni i ko haa, bari ni i la mirando yelenta, a fo doron haa. Ni i be toroo kono saayin, karandi 117 ka kanta poliso la fo 116 ka kanta ambulanso la.",
+      "Tana te jee. N te noola ka taa ñaa fo ni i ko haa, bari ni i la miiroo yelemata, a fo doroŋ haa. Ni i be toroo kono saayiŋ, kili 117 police ye, fo 116 ambulance ye.",
   },
   // TODO(translation): human translator, not a model. Back-translation of the
   // draft: "Before we start: I save what you say to help you get a provider
@@ -989,7 +1025,7 @@ const CONSENT_SCRIPT: Record<Language, { text: string; yes: string; no: string; 
 };
 
 function consentVersion(language: Language): string {
-  return `${CONSENT_VERSION}-${language}${CONSENT_DRAFT[language] ? "-draft" : ""}`;
+  return `${CONSENT_VERSION[language]}-${language}${CONSENT_DRAFT[language] ? "-draft" : ""}`;
 }
 
 function consentChoices(language: Language): Choice[] {
@@ -1133,7 +1169,7 @@ async function sayInLanguage(
   try {
     parsed = JSON.parse(textOf(res));
   } catch {}
-  const reply = str(parsed.reply);
+  const reply = gambianSpelling(language, str(parsed.reply));
   return { reply, replyEnglish: str(parsed.replyEnglish) || reply };
 }
 
@@ -1226,7 +1262,7 @@ export async function runGreeting(
   try {
     parsed = JSON.parse(textOf(res));
   } catch {}
-  const reply = str(parsed.reply) || (name ? `Welcome back, ${name}.` : "Welcome back.");
+  const reply = gambianSpelling(language, str(parsed.reply)) || (name ? `Welcome back, ${name}.` : "Welcome back.");
   return {
     transcript: "",
     language,

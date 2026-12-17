@@ -1,101 +1,101 @@
 {
-  "about": "What TALK says from recordings: the landing page before anybody has signed in, and the urgent-help page, which anybody can open. Spoken from pre-recorded files (public/voice/onboarding), never generated per visit. Edit the text here, then run `npm run build:voice`. English is the source. The Wolof was drafted by the model, back-translated to check the meaning, and is marked draft until a Gambian translator has checked it — correct `wo` here and set `woDraft` to false.",
+  "about": "What TALK says from recordings: the landing page before anybody has signed in, and the urgent-help page, which anybody can open. Spoken from pre-recorded files (public/voice/onboarding), never generated per visit. Edit the text here, then run `npm run build:voice`. English is the source. The Wolof was drafted by the model, back-translated to check the meaning, and is marked draft until a Gambian translator has checked it — correct `wo` here and set `woDraft` to false. Wolof is spelled the Gambian way, as people write it day to day: no Senegalese accent marks (jerejef, leegi, tambali — never jërëjëf, léegi, tàmbli); ñ stays. build:voice refuses a Wolof line with an accent mark in it.",
   "lines": [
     {
       "id": "welcome",
       "en": "Welcome to TALK.",
-      "wo": "Dalal ak jàmm ci TALK.",
+      "wo": "Dalal ak jamm ci TALK.",
       "woDraft": true,
       "woBack": "Welcome to TALK."
     },
     {
       "id": "sign-in",
       "en": "To begin a session with us, please sign in.",
-      "wo": "Ngir tàmbli ab session ak nun, bu la neexee sign in.",
+      "wo": "Ngir tambali ab session ak nun, bu la neexee sign in.",
       "woDraft": true,
       "woBack": "To start a session with us, please sign in."
     },
     {
       "id": "how",
       "en": "You can use your email, or Google.",
-      "wo": "Mën nga jëfandikoo sa email, walla Google.",
+      "wo": "Men nga jefandikoo sa email, walla Google.",
       "woDraft": true,
       "woBack": "You can use your email, or Google."
     },
     {
       "id": "price",
       "en": "To continue, the consultation is two hundred dalasi.",
-      "wo": "Ngir nu wéy, consultation bi two hundred dalasi la.",
+      "wo": "Ngir nu wey, consultation bi two hundred dalasi la.",
       "woDraft": true,
       "woBack": "For us to continue, the consultation is two hundred dalasi."
     },
     {
       "id": "why",
       "en": "This first consultation helps me understand what you are going through, so I can find the right person to help you.",
-      "wo": "Consultation bi njëkk dina ma dimbali ma xam li ngay dundu, ngir ma man la wutalaal provider bi baax te war la dimbali.",
+      "wo": "Consultation bi njekk dina ma dimbali ma xam li ngay dundu, ngir ma man la wutalaal provider bi baax te war la dimbali.",
       "woDraft": true,
       "woBack": "The first consultation will help me understand what you are going through, so that I can find you the right provider who can help you."
     },
     {
       "id": "pay-how",
       "en": "Tap Pay, then choose Wave or your card. Approve it on your phone, and come back here.",
-      "wo": "Bësal Pay, daldi tànn Wave walla sa card. Confirm ko ci sa phone, nga dellusi fi.",
+      "wo": "Besal Pay, daldi tann Wave walla sa card. Confirm ko ci sa phone, nga dellusi fi.",
       "woDraft": true,
       "woBack": "Press Pay, then choose Wave or your card. Confirm it on your phone, then come back here."
     },
     {
       "id": "more-price",
       "en": "Welcome back. To talk with me again, a session is five hundred dalasi, for twenty minutes.",
-      "wo": "Dalal jàmm. Ngir nu waxtaanaat, session bi five hundred dalasi la, ci twenty minutes.",
+      "wo": "Dalal jamm. Ngir nu waxtaanaat, session bi five hundred dalasi la, ci twenty minutes.",
       "woDraft": true,
       "woBack": "Welcome. For us to talk again, the session is five hundred dalasi, for twenty minutes."
     },
     {
       "id": "more-why",
       "en": "Your first consultation is done. This time is just for you, to talk through what is on your mind, at your own pace.",
-      "wo": "Sa consultation bu njëkk bi jeex na. Waxtu wii, yaw rekk la, ngir nga wax li nekk ci sa xel, ndànk-ndànk.",
+      "wo": "Sa consultation bu njekk bi jeex na. Waxtu wii, yaw rekk la, ngir nga wax li nekk ci sa xel, ndank-ndank.",
       "woDraft": true,
       "woBack": "Your first consultation is finished. This time, it's just you, so you can say what's on your mind, slowly."
     },
     {
       "id": "paid",
       "en": "Thank you. Now, let us begin.",
-      "wo": "Jërëjëf. Léegi, nanu tàmbli.",
+      "wo": "Jerejef. Leegi, nanu tambali.",
       "woDraft": true,
       "woBack": "Thank you. Now, let's begin."
     },
     {
       "id": "welcome-back",
       "en": "Welcome back. Let us carry on.",
-      "wo": "Dalal jàmm. Nan wéy.",
+      "wo": "Dalal jamm. Nan wey.",
       "woDraft": true,
       "woBack": "Welcome. Let's continue."
     },
     {
       "id": "crisis-call",
       "en": "If you are in danger right now, call one-one-seven for the police, or one-one-six for an ambulance.",
-      "wo": "Su fekkee yaa ngi ci danger léegi, woo one-one-seven ngir police, walla one-one-six ngir ambulance.",
+      "wo": "Su fekkee yaa ngi ci danger leegi, woo one-one-seven ngir police, walla one-one-six ngir ambulance.",
       "woDraft": true,
       "woBack": "If you are in danger now, call 117 for the police, or 116 for an ambulance."
     },
     {
       "id": "crisis-fire",
       "en": "For a fire or an accident, call one-one-eight. These calls are free.",
-      "wo": "Su dee lak-lak walla accident, woowalleen one-one-eight. Woté yii amuñu fay.",
+      "wo": "Su dee lak-lak walla accident, woowalleen one-one-eight. Wote yii amuñu fay.",
       "woDraft": true,
       "woBack": "If it is a fire or an accident, call 118. These calls are free."
     },
     {
       "id": "crisis-young",
       "en": "If you are under eighteen, tell an adult you trust today: a parent, a teacher, or a health worker.",
-      "wo": "Soo amagul eighteen, waxal tey ak mag boo wóolu: sa parent, sa teacher, walla health worker.",
+      "wo": "Soo amagul eighteen, waxal tey ak mag boo woolu: sa parent, sa teacher, walla health worker.",
       "woDraft": true,
       "woBack": "If you are not yet eighteen, talk today to an adult you trust: your parent, your teacher, or a health worker."
     },
     {
       "id": "crisis-alone",
       "en": "You do not have to carry this on your own. Telling one person is often the hardest step, and the most useful.",
-      "wo": "Doo war a yenu lii yaw rekk. Wax ko benn nit mooy li gën a jafe yenn saa yi, te moo gën a am njariñ.",
+      "wo": "Doo war a yenu lii yaw rekk. Wax ko benn nit mooy li gen a jafe yenn saa yi, te moo gen a am njariñ.",
       "woDraft": true,
       "woBack": "You should not carry this alone. Talking to someone is sometimes the hardest part, but it is the most helpful."
     }
