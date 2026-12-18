@@ -340,6 +340,24 @@ const CASES = [
     { eventKey: "evt_1", paymentIntentId: "pi_1" }],
   ["reading the event ledger", "DENY", PATIENT, "get", `${DOCS}/paymentEvents/evt_1`, { eventKey: "evt_1" }],
 
+  // --- email -------------------------------------------------------------
+  // The functions alone queue and send email. A browser that could write
+  // here could send anything, from TALK's own address, to anybody; one that
+  // could read it would see who was emailed about what.
+  ["reading an email queued for you", "DENY", PATIENT, "get", `${DOCS}/mail/welcome-${PATIENT}`,
+    { to: PATIENT, template: "welcome_patient", data: { name: "Awa" }, status: "sent" }],
+  ["listing the email queue", "DENY", ADMIN, "list", `${DOCS}/mail/welcome-${PATIENT}`,
+    { to: PATIENT, template: "welcome_patient", data: { name: "Awa" }, status: "sent" }],
+  ["queueing an email from the browser", "DENY", PATIENT, "create", `${DOCS}/mail/anything`, null,
+    { to: STRANGER, template: "password_reset", data: { link: "https://evil.example" }, status: "queued" }],
+  ["queueing an email from the browser, as staff", "DENY", ADMIN, "create", `${DOCS}/mail/anything`, null,
+    { to: "staff", template: "staff_new_application", data: {}, status: "queued" }],
+  ["marking a queued email sent", "DENY", PATIENT, "update", `${DOCS}/mail/welcome-${PATIENT}`,
+    { to: PATIENT, status: "queued" }, { to: PATIENT, status: "sent" }],
+  ["resetting the password-reset counter", "DENY", PATIENT, "update", `${DOCS}/mailLimits/abc`,
+    { count: 5, lastAt: 1 }, { count: 0, lastAt: 0 }],
+  ["reading the password-reset counter", "DENY", PATIENT, "get", `${DOCS}/mailLimits/abc`, { count: 5 }],
+
   // --- a provider's own listing ------------------------------------------
   // The whole point of "verified" is that somebody else checked, so the one
   // thing a provider must not be able to write is that word.

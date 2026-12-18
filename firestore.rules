@@ -1055,6 +1055,21 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // ---------------------------------------------------------------- email
+
+    // mail/{id}        an email waiting to be sent, or the record that it
+    //                  was: who it is for, which template, and its facts
+    //                  (functions/src/email.ts)
+    // mailLimits/{id}  how many password resets an address has asked for,
+    //                  under a hash of it
+    // Written and read only by the functions.
+    match /mail/{mailId} {
+      allow read, write: if false;
+    }
+    match /mailLimits/{limitId} {
+      allow read, write: if false;
+    }
+
     // ---------------------------------------------------- staff operations
 
     // Staff operations — people, sessions, payments, support and the audit

@@ -39,6 +39,7 @@ import { AUDIT_LOGS, BUCKET, auditEntry } from "./staff";
 import { deletionPlan } from "../../app/lib/accountDeletion";
 import { SYSTEM_ACTOR } from "../../app/lib/adminOps";
 import { normaliseRole } from "../../app/lib/models";
+import { queueGoodbye } from "./email";
 
 /** How many documents one batch removes. Firestore allows 500 writes. */
 const BATCH = 400;
@@ -113,5 +114,16 @@ export const cleanUpDeletedAccount = onDocumentDeleted(
           files: files.status === "fulfilled" ? sum(files.value) : 0,
         }),
       );
+
+    // A last email, to say it is done. The address is the one the account
+    // had; it travels in a mail document that deletes itself once sent.
+    const email = event.data?.get("email");
+    const name = event.data?.get("displayName");
+    await queueGoodbye(
+      event.id.replace(/[^A-Za-z0-9_-]/g, ""),
+      uid,
+      typeof email === "string" ? email : null,
+      typeof name === "string" ? name : null,
+    );
   },
 );

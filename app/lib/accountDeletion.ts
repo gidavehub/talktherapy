@@ -71,6 +71,8 @@ export function deletionPlan(uid: string): DeletionPlan | null {
     ],
     matching: [
       { collection: "notifications", field: "to" },
+      // Emails waiting to be sent to them, and the record of those sent.
+      { collection: "mail", field: "to" },
       // The summary from TALK, both ways: what they shared with providers,
       // and — for a provider — what people shared with them.
       { collection: "handoffs", field: "patientId" },

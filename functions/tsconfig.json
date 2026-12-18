@@ -41,6 +41,8 @@
     "../app/lib/content/markdown.ts",
     "../app/lib/content/resources.ts",
     "../app/lib/resources-seed.ts",
-    "../app/lib/accountDeletion.ts"
+    "../app/lib/accountDeletion.ts",
+    "../app/lib/email/frame.ts",
+    "../app/lib/email/templates.ts"
   ]
 }

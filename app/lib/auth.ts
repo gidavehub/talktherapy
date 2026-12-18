@@ -264,8 +264,23 @@ export async function signInWithEmail(
   return ensureUserDoc(cred.user, "patient");
 }
 
+/**
+ * The reset link comes in TALK's own email, from talktherapy.gm
+ * (sendPasswordReset in functions/src/email.ts). Firebase's own plainer email
+ * is the fallback, so nobody is ever locked out because ours could not go.
+ */
 export async function requestPasswordReset(email: string): Promise<void> {
-  await sendPasswordResetEmail(firebaseAuth(), email);
+  try {
+    const [{ httpsCallable }, { firebaseFunctions }] = await Promise.all([
+      import("firebase/functions"),
+      import("./firebase"),
+    ]);
+    await httpsCallable(firebaseFunctions(), "sendPasswordReset")({ email });
+  } catch (error) {
+    // Not an address: say so, as Firebase would.
+    if ((error as { code?: unknown }).code === "functions/invalid-argument") throw error;
+    await sendPasswordResetEmail(firebaseAuth(), email);
+  }
 }
 
 export async function signOut(): Promise<void> {

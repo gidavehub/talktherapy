@@ -72,6 +72,10 @@ for (const path of [
   check(`clears ${path.replace(UID, "{uid}")} and everything under it`, trees.has(path));
 }
 check(
+  "clears the emails queued for them, and the record of those sent, by recipient",
+  (plan?.matching ?? []).some((m) => m.collection === "mail" && m.field === "to"),
+);
+check(
   "clears their notifications, by recipient",
   (plan?.matching ?? []).some((m) => m.collection === "notifications" && m.field === "to"),
 );
