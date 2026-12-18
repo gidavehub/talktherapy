@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { signInWithEmail, signInWithGoogle, signUpWithEmail } from "../lib/auth";
+import { requestPasswordReset, signInWithEmail, signInWithGoogle, signUpWithEmail } from "../lib/auth";
 import { SPRING_SOFT, SPRING_SNAP } from "./motion/primitives";
 import { useAuth } from "./AuthProvider";
 import { afterSignIn, safeNext } from "../lib/routing";
@@ -59,11 +59,18 @@ export default function AuthCard({
   mode: initialMode,
   role = "patient",
   onSignedIn,
+  next: nextProp,
 }: {
   mode: Mode;
   role?: SignUpRole;
   /** Embedded: called instead of navigating. See above. */
   onSignedIn?: (user: AppUser) => void;
+  /**
+   * Where to go once signed in, already checked by safeNext. The sign-in and
+   * sign-up pages pass it from their own searchParams; left out, it is read
+   * from the address.
+   */
+  next?: string | null;
 }) {
   const router = useRouter();
   const embedded = Boolean(onSignedIn);
@@ -74,14 +81,17 @@ export default function AuthCard({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+  /** "Forgot your password?" was tapped and the email has gone (or would have). */
+  const [resetSent, setResetSent] = useState<string | null>(null);
+  const next = nextProp !== undefined ? nextProp : nextParam();
 
   // Already signed in? Then this page has nothing to offer — send them where
   // they belong instead of asking them to log in again. This was the bug:
   // every "get started" button led here, signed in or not.
   useEffect(() => {
     if (embedded || !ready || !user || !profile || busy) return;
-    router.replace(afterSignIn(profile, nextParam()));
-  }, [embedded, ready, user, profile, busy, router]);
+    router.replace(afterSignIn(profile, next));
+  }, [embedded, ready, user, profile, busy, router, next]);
 
   async function withCatch(fn: () => Promise<AppUser>) {
     setBusy(true);
@@ -92,12 +102,36 @@ export default function AuthCard({
         onSignedIn(signedIn);
         return;
       }
-      // New accounts meet Talk, who does the onboarding by conversation;
-      // everyone else goes home (or back where they were headed).
-      router.push(afterSignIn(signedIn, nextParam()));
+      // Back where they were heading, or home — new accounts too. TALK is
+      // offered on the dashboard, never forced (lib/routing).
+      router.push(afterSignIn(signedIn, next));
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       setError(msg.replace("Firebase: ", ""));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /**
+   * The reset link, sent to the address typed above. The answer is the same
+   * whether or not there is an account for it, so this cannot be used to find
+   * out who has one.
+   */
+  async function forgot() {
+    const address = email.trim();
+    setResetSent(null);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+      setError("Type your email above first, then tap “Forgot your password?” again.");
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      await requestPasswordReset(address);
+      setResetSent(address);
+    } catch {
+      setError("That does not look like an email address. Check it and try again.");
     } finally {
       setBusy(false);
     }
@@ -222,6 +256,25 @@ export default function AuthCard({
           className="w-full h-12 rounded-2xl bg-[var(--background)] border border-[var(--border)] px-4 text-[14px] outline-none focus:border-[var(--accent)] transition-colors"
         />
 
+        {!isSignUp ? (
+          <div className="flex justify-end">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void forgot()}
+              className="text-[12.5px] text-[var(--muted)] underline underline-offset-4 hover:text-[var(--foreground)] disabled:opacity-50"
+            >
+              Forgot your password?
+            </button>
+          </div>
+        ) : null}
+        {resetSent ? (
+          <p role="status" className="text-[13px] leading-snug text-[var(--sage-deep)]">
+            If there is an account for {resetSent}, we have emailed it a link to choose a new password. It can
+            take a minute or two, so check your spam folder too.
+          </p>
+        ) : null}
+
         <AnimatePresence>
           {error ? (
             <motion.p
@@ -275,7 +328,7 @@ export default function AuthCard({
           </button>
         ) : (
           <Link
-            href={isSignUp ? "/sign-in" : "/sign-up"}
+            href={`${isSignUp ? "/sign-in" : "/sign-up"}${next ? `?next=${encodeURIComponent(next)}` : ""}`}
             className="text-[var(--foreground)] underline underline-offset-4"
           >
             {isSignUp ? "Sign in" : "Create an account"}

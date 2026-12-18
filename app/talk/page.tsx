@@ -384,8 +384,11 @@ function Talk() {
     if (!ready || arrival.current) return;
     if (user && !profile) return; // their profile is still loading
     arrival.current = true;
-    if (!profile || !isSettled(profile)) return;
+    if (!profile) return;
     if (!params.has("signin") && !params.has("next")) return;
+    // Somebody new stays to meet her — unless an old link says where they
+    // were going, which wins: TALK is never a detour on the way to a provider.
+    if (!isSettled(profile) && !next) return;
     voice.forget();
     router.replace(afterSignIn(profile, next));
   }, [next, params, profile, ready, router, user]);
@@ -596,7 +599,9 @@ function Talk() {
       reauth.current = false;
       return;
     }
-    if (isSettled(signedIn)) {
+    // Somebody new who came with somewhere to go (an old sign-in link) goes
+    // there too: TALK is never a detour on the way to a provider.
+    if (isSettled(signedIn) || next) {
       voice.forget();
       router.replace(afterSignIn(signedIn, next));
     }
@@ -689,10 +694,10 @@ function Talk() {
         <Link href="/" aria-label="TALK — home">
           <Logo height={34} light />
         </Link>
-        {/* Mid-onboarding, "home" is the only way out: the dashboard would
-            send them straight back here. */}
+        {/* Always a way out, mid-conversation or not: TALK is optional, and
+            the dashboard no longer sends anybody back here. */}
         <Link
-          href={!user || (intakeMode && !profile?.onboarded) ? "/" : "/dashboard"}
+          href={user ? "/dashboard" : "/"}
           onClick={() => {
             voice.stop();
             talk.stop();

@@ -760,8 +760,8 @@ export const SECTIONS = {
               body: "You do not need a reason, a diagnosis, or the right words. Open TALK because today was hard, because something has been sitting with you for months, or because you simply want to check in with yourself.",
             },
             {
-              title: "Talk it through with the companion",
-              body: "The AI companion is there for an initial, private conversation — a check-in, a reflection, a grounding exercise. It is clearly labelled as AI, it does not diagnose, and it does not pretend to be a therapist.",
+              title: "Talk it through with TALK, if you like",
+              body: "TALK is there for a first, private conversation. It is clearly labelled as AI, it does not diagnose, and it does not pretend to be a therapist. It is optional: you can go straight to choosing a provider.",
             },
             {
               title: "Get pointed towards the right support",
@@ -769,7 +769,7 @@ export const SECTIONS = {
             },
             {
               title: "Choose a provider and book",
-              body: "Browse verified providers by language, specialty and who you would feel most comfortable with. See their qualifications and fee before you commit to anything.",
+              body: "Browse verified providers by language, specialty and who you would feel most comfortable with, with or without TALK's suggestions. See their qualifications and fee before you commit to anything.",
             },
             {
               title: "Meet securely",

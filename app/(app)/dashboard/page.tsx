@@ -31,7 +31,8 @@ import {
 } from "@/lib/wellbeing";
 import { loadPublicResources } from "@/lib/content/resources-feed";
 import { resourceCatalogue, suggestResource, type PublicResource } from "@/lib/content/resources";
-import type { JournalEntry, MoodEntry } from "@/lib/models";
+import { AI_TIERS, type JournalEntry, type MoodEntry } from "@/lib/models";
+import { formatDalasi } from "@/lib/money";
 
 /**
  * Patient home.
@@ -39,8 +40,12 @@ import type { JournalEntry, MoodEntry } from "@/lib/models";
  * Providers first, then whatever is actually waiting on them.
  *
  * The point of Talk is getting someone to the right person, so the first thing
- * on the page is who fits them — picked from what they told Talk at onboarding
- * — with "View all" one tap away. Straight after it comes the conversation
+ * on the page is who fits them — picked from what they told Talk, if they
+ * talked to her — with "View all" one tap away.
+ *
+ * Somebody who has not talked to TALK sees both ways to begin above that:
+ * choose a provider themselves, or talk to TALK first. Neither is the
+ * default and neither is in the way of the other (2026-12-18). Straight after it comes the conversation
  * with something unread in it and the session that is coming up, because those
  * are what a returning person opened the app to check, and HomeActivity shows
  * nothing at all until one of them exists.
@@ -60,6 +65,8 @@ function greeting(): string {
 export default function DashboardPage() {
   const { user, profile } = useAuth();
   const intake = profile?.intake ?? null;
+  /** Has had the first conversation with TALK. Nobody has to. */
+  const talked = Boolean(profile?.onboarded);
   // `error` was never read here, so a failed directory read rendered as
   // "Providers are being verified" — a cheerful sentence about the wrong
   // problem, on the first screen somebody sees.
@@ -122,10 +129,15 @@ export default function DashboardPage() {
         </h1>
       </motion.div>
 
+      {/* New here: both ways in, side by side. */}
+      {!talked ? <TwoWaysToBegin /> : null}
+
       {/* Providers for you — the first option, always. */}
       <section>
         <div className="flex items-end justify-between gap-4 mb-4">
-          <h2 className="text-[20px] md:text-[24px] font-display font-medium">Providers for you</h2>
+          <h2 className="text-[20px] md:text-[24px] font-display font-medium">
+            {talked ? "Providers for you" : "Verified providers"}
+          </h2>
           <Link
             href="/matches"
             className="text-[13.5px] font-medium text-[var(--accent)] underline-offset-4 hover:underline transition-colors shrink-0"
@@ -167,7 +179,7 @@ export default function DashboardPage() {
             description="Every provider is checked before they appear. Who fits you will show here as soon as they are ready."
           />
         )}
-        {!intake ? (
+        {talked && !intake ? (
           <Link
             href="/talk?intake"
             onClick={() => voice.unlock()}
@@ -356,5 +368,53 @@ export default function DashboardPage() {
 
       <GuardianConsentModal {...guardian.modal} />
     </div>
+  );
+}
+
+/**
+ * The two ways to begin, for somebody who has not talked to TALK. Choosing a
+ * provider comes first on the page because it costs nothing to look; TALK is
+ * beside it, with her price on the card, so nobody meets it as a surprise.
+ */
+function TwoWaysToBegin() {
+  const first = AI_TIERS.initial;
+  return (
+    <section aria-labelledby="two-ways">
+      <h2 id="two-ways" className="text-[20px] md:text-[24px] font-display font-medium mb-4">
+        Two ways to begin
+      </h2>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
+        <Card radius="md" padding="p-6" className="flex flex-col">
+          <span className="arch h-11 w-10 rounded-b-lg bg-[var(--accent)] text-white flex items-center justify-center">
+            <IconPeople />
+          </span>
+          <h3 className="font-display mt-5 text-[20px] font-medium">Choose a provider yourself</h3>
+          <p className="mt-2 flex-1 text-[13.5px] text-[var(--muted)] leading-relaxed">
+            Every provider here has been checked by our team. Read about them, send a message, or book a
+            session straight away.
+          </p>
+          <div className="mt-5">
+            <Button href="/matches" size="sm">
+              See providers
+            </Button>
+          </div>
+        </Card>
+        <Card radius="md" padding="p-6" delay={0.05} className="flex flex-col">
+          <span className="arch h-11 w-10 rounded-b-lg bg-[var(--sage)] text-[var(--cream)] flex items-center justify-center">
+            <IconMic />
+          </span>
+          <h3 className="font-display mt-5 text-[20px] font-medium">Talk to TALK first</h3>
+          <p className="mt-2 flex-1 text-[13.5px] text-[var(--muted)] leading-relaxed">
+            Up to {first.durationSec / 60} minutes in English, Wolof, Mandinka or Pulaar, for{" "}
+            {formatDalasi(first.amountMinor)}. Say what is going on, and TALK suggests who fits you.
+          </p>
+          <div className="mt-5">
+            <Button href="/talk" variant="secondary" size="sm">
+              Begin with TALK
+            </Button>
+          </div>
+        </Card>
+      </div>
+    </section>
   );
 }

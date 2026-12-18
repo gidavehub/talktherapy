@@ -14,6 +14,9 @@ import type { HeaderContent } from "../lib/content/schema";
  * Public site header: the TALK mark, four links with a terracotta underline on
  * the page you are on, Sign in, "Begin with TALK", and the menu.
  *
+ * Sign in is a plain form (/sign-in), not TALK's screen: talking to her is one
+ * way to begin, offered by its own button, and never the only way in.
+ *
  * Pinned to the top of the window on every public page, however far down you
  * scroll — the logo and the menu are always there. At the very top it is
  * clear, so the page's first band — cream on the home page, sand on the
@@ -132,11 +135,7 @@ export default function Header({ nav }: { nav: HeaderNav }) {
 
           <div className="flex items-center gap-3 md:gap-6">
             <Link
-              href={user ? "/dashboard" : talkHref({ signIn: true })}
-              // Signing in is Talk's to do: she asks, and brings it up.
-              onClick={(e) => {
-                if (ready && !user) beginDoorway(false, e);
-              }}
+              href={user ? "/dashboard" : "/sign-in"}
               className="hidden text-[14.5px] font-medium text-[var(--foreground)] hover:text-[var(--accent)] sm:inline"
             >
               {user ? actions.dashboardShort : actions.signIn}
@@ -238,11 +237,8 @@ export default function Header({ nav }: { nav: HeaderNav }) {
                 <div className="self-start">{begin}</div>
                 {user ? null : (
                   <Link
-                    href={talkHref({ signIn: true })}
-                    onClick={(e) => {
-                      if (ready) beginDoorway(false, e);
-                      setOpen(false);
-                    }}
+                    href="/sign-in"
+                    onClick={() => setOpen(false)}
                     className="text-[15px] font-medium"
                   >
                     {actions.signIn}

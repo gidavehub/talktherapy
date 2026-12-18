@@ -1,12 +1,14 @@
 import { voice } from "./audio/lines";
 
 /**
- * The way in is Talk.
+ * The way in through Talk — one of two (2026-12-18).
  *
- * Every call to action — Begin with Talk, Get started, Sign in, Create your
- * account — leads to her screen, where she speaks, brings sign-in up as she
- * asks for it, then the price, then the conversation. Signing in for the
- * first time IS the onboarding; there is no plain form in front of it.
+ * "Begin with TALK" leads to her screen, where she speaks, brings sign-in up
+ * as she asks for it, then the price, then the conversation. It is a choice,
+ * never the only door: Sign in and Create your account are plain forms
+ * (/sign-in, /sign-up), and a patient can find a provider, message them and
+ * book without ever talking to her. The dashboard offers both ways to
+ * somebody new.
  *
  * A browser only lets a page make a sound that starts inside a tap. So the
  * tap that leads to Talk starts her speaking (`beginDoorway`), inside the

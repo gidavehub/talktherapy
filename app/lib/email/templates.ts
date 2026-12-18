@@ -181,7 +181,7 @@ const TEMPLATES: { [K in TemplateId]: Template<K> } = {
     return {
       audience: "patient",
       subject: "Welcome to TALK",
-      preheader: "Somebody to listen, in your language, whenever you are ready.",
+      preheader: "Choose a provider yourself, or talk it through with TALK first. It is up to you.",
       eyebrow: "Welcome",
       title: firstName(d.name) ? `Welcome, ${firstName(d.name)}.` : "Welcome to TALK.",
       accent: "We are glad you are here.",
@@ -193,15 +193,15 @@ const TEMPLATES: { [K in TemplateId]: Template<K> } = {
         },
         {
           kind: "steps",
-          title: "How it works",
+          title: "Two ways to begin",
           items: [
             {
-              title: "Talk to TALK",
-              text: `A first conversation of up to ${first.durationSec / 60} minutes, for ${formatDalasi(first.amountMinor)}. Say what is going on, in your own words and your own language.`,
+              title: "Choose a provider yourself",
+              text: "Every provider on TALK has been checked by our team. Read about them, send a message, or book a session straight away.",
             },
             {
-              title: "Meet providers who fit you",
-              text: "TALK suggests people who match what you need. You choose who you would like to see.",
+              title: "Or talk to TALK first",
+              text: `A conversation of up to ${first.durationSec / 60} minutes, for ${formatDalasi(first.amountMinor)}. Say what is going on, in your own words and your own language, and TALK suggests who fits you.`,
             },
             {
               title: "Book a session",
@@ -209,10 +209,11 @@ const TEMPLATES: { [K in TemplateId]: Template<K> } = {
             },
           ],
         },
-        { kind: "button", label: "Talk to TALK", href: `${appUrl}/talk` },
+        { kind: "button", label: "Find a provider", href: `${appUrl}/providers` },
+        { kind: "link", label: "Or begin with TALK:", href: `${appUrl}/talk` },
         {
           kind: "note",
-          text: "Before you start, TALK asks whether it may keep what you say. The provider you choose sees only a short summary of it, never the whole conversation.",
+          text: "If you talk to TALK, she asks first whether she may keep what you say. The provider you choose sees only a short summary of it, never the whole conversation.",
         },
       ],
     };

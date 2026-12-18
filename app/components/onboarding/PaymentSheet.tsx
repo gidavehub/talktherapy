@@ -9,7 +9,7 @@ import { SPRING_SOFT } from "../motion/primitives";
 import SpokenCaption from "./SpokenCaption";
 import { formatDalasi } from "../../lib/money";
 import { AI_TIERS, type AiTierId } from "../../lib/models";
-import type { Saying } from "../../lib/audio/lines";
+import { voice, type Saying } from "../../lib/audio/lines";
 import type { useConsultation } from "../../lib/payments/consultation";
 
 /**
@@ -122,6 +122,21 @@ export default function PaymentSheet({
             </>
           )}
         </div>
+
+        {phase !== "waiting" && phase !== "held" ? (
+          <p className="text-[13px] leading-relaxed text-[var(--muted)]">
+            TALK is optional.{" "}
+            <Link
+              href="/matches"
+              // She may still be speaking; leaving her screen should end it.
+              onClick={() => voice.stop()}
+              className="font-medium text-[var(--foreground)] underline underline-offset-2"
+            >
+              Choose a provider yourself
+            </Link>{" "}
+            and message or book them directly.
+          </p>
+        ) : null}
 
         <p className="text-[12px] leading-relaxed text-[var(--muted)]">
           Secure checkout by Modem Pay. If you are in danger right now, do not wait to pay — call 117 for the

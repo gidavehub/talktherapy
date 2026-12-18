@@ -29,6 +29,8 @@ import { useOpenProvider } from "@/lib/useOpenProvider";
 export default function ProvidersForYouPage() {
   const { profile } = useAuth();
   const intake = profile?.intake ?? null;
+  /** Has had the first conversation with TALK. Nobody has to: without it this is every verified provider. */
+  const talked = Boolean(profile?.onboarded);
   const { matches, error, loading } = useMatches(intake);
   // Every provider can read itself out, in whatever language they chose when
   // they talked to Talk.
@@ -72,10 +74,14 @@ export default function ProvidersForYouPage() {
       <motion.div initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={SPRING_SOFT}>
         <p className="eyebrow">For you</p>
         <h1 className="mt-2 font-display text-[30px] md:text-[40px] leading-[1.08] font-medium">
-          {welcome && name ? `${name}, these people fit you.` : "People who fit you."}
+          {!talked
+            ? "Choose who you would like to see."
+            : welcome && name
+              ? `${name}, these people fit you.`
+              : "People who fit you."}
         </h1>
 
-        {chips.length ? (
+        {talked && chips.length ? (
           <div className="mt-5 flex flex-wrap items-center gap-2">
             {chips.map((c) => (
               <Pill key={c}>{c}</Pill>
@@ -117,14 +123,16 @@ export default function ProvidersForYouPage() {
         </Alert>
       ) : null}
 
-      {/* No intake yet (an account from before onboarding was a conversation). */}
-      {!intake ? (
+      {/* Not talked to TALK (nobody has to): she is offered, not required. */}
+      {!talked || !intake ? (
         <Link
-          href="/talk?intake"
-            onClick={() => voice.unlock()}
+          href={talked ? "/talk?intake" : "/talk"}
+          onClick={() => voice.unlock()}
           className="flex items-center justify-between gap-4 rounded-[28px] bg-[var(--sage)] text-[var(--cream)] px-6 md:px-8 py-6 hover:bg-[var(--sage-deep)] transition-colors"
         >
-          <span className="text-[16px] md:text-[18px] font-medium">Tell TALK what you need</span>
+          <span className="text-[16px] md:text-[18px] font-medium">
+            {talked ? "Tell TALK what you need" : "Not sure who to choose? TALK can suggest someone"}
+          </span>
           <span className="h-10 w-10 rounded-full bg-[var(--accent)] flex items-center justify-center shrink-0">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
               <path d="M5 12h14M13 6l6 6-6 6" />

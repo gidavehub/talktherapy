@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { SPRING_SNAP } from "../motion/primitives";
-import { useStartHref } from "../StartLink";
+import { homeFor } from "../../lib/routing";
 import { useAuth } from "../AuthProvider";
 import { beginDoorway, isTalk } from "../../lib/talkDoorway";
 
@@ -116,10 +116,10 @@ export default function Button({
   ...rest
 }: ButtonProps) {
   // "Create your account" must never ask a signed-in person to sign up
-  // again: a plain /sign-up link resolves to where they actually belong.
-  const startHref = useStartHref();
-  const { user, ready } = useAuth();
-  const href = rawHref === "/sign-up" ? startHref : rawHref;
+  // again: for them a plain /sign-up link resolves to where they belong.
+  // Signed out it stays the sign-up form — not TALK, who is optional.
+  const { user, profile, ready } = useAuth();
+  const href = rawHref === "/sign-up" && user ? (profile ? homeFor(profile) : "/dashboard") : rawHref;
   const sizing = SIZES[size];
   const styles = VARIANTS[variant];
 

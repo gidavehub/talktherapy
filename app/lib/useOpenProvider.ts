@@ -1,11 +1,10 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { beginDoorway, talkHref } from "./talkDoorway";
 import { useRouter } from "next/navigation";
+import { signInHref } from "./routing";
 import { useAuth } from "../components/AuthProvider";
 import { openChat } from "./chat";
-import { isMinor } from "./matching";
 import { useGuardianGate } from "./useGuardianGate";
 import type { ProviderProfile } from "./models";
 
@@ -35,11 +34,10 @@ export function useOpenProvider() {
   const guardian = useGuardianGate();
 
   const go = useCallback(
-    async (provider: Pick<ProviderProfile, "uid" | "displayName">) => {
+    async (provider: Pick<ProviderProfile, "uid" | "displayName">, minor = false) => {
       if (!user) {
-        // Talk signs them in; somebody already set up comes back to this provider.
-        beginDoorway(false);
-        router.push(talkHref({ signIn: true, next: `/providers/${provider.uid}` }));
+        // Signed in, they come back to this provider — not via TALK.
+        router.push(signInHref(`/providers/${provider.uid}`));
         return;
       }
 
@@ -52,7 +50,7 @@ export function useOpenProvider() {
         const chatId = await openChat(user.uid, provider.uid, {
           ...(mine ? { [user.uid]: mine } : {}),
           ...(provider.displayName ? { [provider.uid]: provider.displayName } : {}),
-        }, isMinor(profile?.intake ?? null));
+        }, minor);
         router.push(`/chats/${chatId}`);
       } catch {
         // Their profile has a Message button that does the same thing and can
@@ -70,7 +68,8 @@ export function useOpenProvider() {
     async (provider: Pick<ProviderProfile, "uid" | "displayName">) => {
       // Signed-out people go to sign in first; the form comes after.
       if (!user) return go(provider);
-      guard(() => void go(provider));
+      // `minor` as of now: an age given a moment ago, in the gate, counts.
+      guard((minor) => void go(provider, minor));
     },
     [go, guard, user],
   );

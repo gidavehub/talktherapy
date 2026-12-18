@@ -4,18 +4,21 @@ import type { UserDoc } from "./models";
  * Where a person belongs right now. The one rule behind every "get started"
  * button, the sign-in page and the app gate, so they cannot disagree:
  *
- *   signed out               → TALK, who brings sign-in up herself
+ *   signed out               → the sign-in page
  *   provider, not yet live   → their application, which is what makes them live
  *   provider, verified       → their messages
- *   patient, new             → TALK, who does the onboarding by conversation
- *   patient, onboarded       → their dashboard
+ *   patient                  → their dashboard, talked to TALK or not
  *   admin                    → the staff overview
+ *
+ * TALK is a way in, never the only one (2026-12-18). A patient can go
+ * straight to the providers, message one and book a session without ever
+ * talking to her; the dashboard offers both ways to somebody new.
  *
  * Before this existed each button hard-coded /sign-up, so a signed-in person
  * pressing "Book session" was asked to log in again.
  */
 export function homeFor(profile: UserDoc | null): string {
-  if (!profile) return "/talk";
+  if (!profile) return "/sign-in";
 
   // A provider never does the patient intake — being asked "what brings you
   // here today?" on your first day at work is a bug, not an onboarding. One
@@ -27,10 +30,14 @@ export function homeFor(profile: UserDoc | null): string {
   // service; the review queue is one tap from it.
   if (profile.role === "admin") return "/admin";
 
-  return profile.onboarded ? "/dashboard" : "/talk";
+  return "/dashboard";
 }
 
-/** Past the setup step: onboarded, or a provider, for whom there isn't one. */
+/**
+ * Has nothing left for TALK's intake to do: talked to her already, or a
+ * provider or staff member, who never do it. TALK's own screen uses this to
+ * tell somebody arriving to meet her from somebody just passing through.
+ */
 export function isSettled(profile: UserDoc | null): boolean {
   return Boolean(profile && (profile.role === "provider" || profile.role === "admin" || profile.onboarded));
 }
@@ -58,9 +65,23 @@ export function safeNext(raw: string | null | undefined): string | null {
   }
 }
 
-/** After sign-in: honour `next` for people who are set up; new people meet Talk first. */
+/**
+ * The sign-in page, coming back to `next` afterwards. Signing in is a plain
+ * form now: TALK brings her own up only for people who chose to begin with
+ * her.
+ */
+export function signInHref(next?: string | null): string {
+  const safe = safeNext(next);
+  return safe ? `/sign-in?next=${encodeURIComponent(safe)}` : "/sign-in";
+}
+
+/**
+ * After sign-in: back where they were heading, or home. For everybody, new
+ * or not — somebody who tapped a provider before signing in wants that
+ * provider, not a detour through TALK.
+ */
 export function afterSignIn(profile: UserDoc | null, next: string | null): string {
   const home = homeFor(profile);
-  if (isSettled(profile) && next && !/^\/(sign-in|sign-up|talk)(\?|$)/.test(next)) return next;
+  if (profile && next && !/^\/(sign-in|sign-up|talk)(\?|$)/.test(next)) return next;
   return home;
 }

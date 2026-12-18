@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { beginDoorway, talkHref } from "../../lib/talkDoorway";
+import { signInHref } from "../../lib/routing";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { motion } from "motion/react";
@@ -21,7 +21,7 @@ import {
   getProvider,
   type Specialization,
 } from "../../lib/providers";
-import { FORMAT_LABELS, SERVICE_LABELS, isMinor } from "../../lib/matching";
+import { FORMAT_LABELS, SERVICE_LABELS } from "../../lib/matching";
 
 /**
  * Public provider profile.
@@ -52,7 +52,7 @@ export default function ProviderProfileView({ providerId }: { providerId: string
    * business opening a patient-facing thread from here, and the shape of a
    * provider-to-provider conversation is not a decision to make by accident.
    */
-  const openThread = useCallback(async () => {
+  const openThread = useCallback(async (minor: boolean) => {
     if (!user || opening) return;
     setOpening(true);
     setMessageError(null);
@@ -68,7 +68,7 @@ export default function ProviderProfileView({ providerId }: { providerId: string
       const chatId = await openChat(user.uid, providerId, {
         ...(mine ? { [user.uid]: mine } : {}),
         ...(profile?.displayName ? { [providerId]: profile.displayName } : {}),
-      }, isMinor(account?.intake ?? null));
+      }, minor);
       router.push(`/chats/${chatId}`);
     } catch {
       setOpening(false);
@@ -79,7 +79,8 @@ export default function ProviderProfileView({ providerId }: { providerId: string
   // Under 18: the guardian form first, then the thread (see useGuardianGate).
   const { guard } = guardian;
   const startChat = useCallback(async () => {
-    guard(() => void openThread());
+    // `minor` as of now: an age given a moment ago, in the gate, counts.
+    guard((minor) => void openThread(minor));
   }, [guard, openThread]);
 
   const canMessage = Boolean(user) && role === "patient";
@@ -283,14 +284,20 @@ export default function ProviderProfileView({ providerId }: { providerId: string
           {!user ? (
             <p className="text-[12px] text-[var(--muted)] leading-relaxed">
               <Link
-                href={talkHref({ signIn: true, next: `/providers/${providerId}` })}
-                onClick={(e) => beginDoorway(false, e)}
+                href={signInHref(`/providers/${providerId}`)}
                 className="underline underline-offset-4 text-[var(--foreground)]"
               >
                 Sign in
               </Link>{" "}
+              or{" "}
+              <Link
+                href={`/sign-up?next=${encodeURIComponent(`/providers/${providerId}`)}`}
+                className="underline underline-offset-4 text-[var(--foreground)]"
+              >
+                create an account
+              </Link>{" "}
               to message {profile.displayName.split(" ")[0] || "this provider"} or
-              book a session.
+              book a session. You do not need to talk to TALK first.
             </p>
           ) : null}
         </div>

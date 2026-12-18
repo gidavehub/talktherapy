@@ -306,6 +306,10 @@ const CASES = [
   // audit log. A browser write — even a staff member's — would skip all three.
   ["changing your own name", "ALLOW", PATIENT, "update", `${DOCS}/users/${PATIENT}`,
     userProfile, { ...userProfile, displayName: "Fatou J." }],
+  // Somebody who skipped TALK answers "how old are you?" before their first
+  // message or booking (useGuardianGate); it is saved where TALK's would be.
+  ["saying your age without talking to TALK", "ALLOW", PATIENT, "update", `${DOCS}/users/${PATIENT}`,
+    userProfile, { ...userProfile, intake: { ageRange: "under-18", minor: true, concerns: [], servicesWanted: [] } }],
   ["making yourself an admin", "DENY", PATIENT, "update", `${DOCS}/users/${PATIENT}`,
     userProfile, { ...userProfile, role: "admin" }],
   ["staff changing somebody's role from the browser", "DENY", ADMIN, "update", `${DOCS}/users/${PATIENT}`,

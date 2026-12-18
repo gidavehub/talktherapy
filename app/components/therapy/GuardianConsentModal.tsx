@@ -13,6 +13,8 @@ import { recordConsent } from "../../lib/wellbeing";
 import { updateUserProfile } from "../../lib/auth";
 import { DEFAULT_CONSENTS } from "../../lib/models";
 import type { Language } from "../../lib/ai/protocol";
+import { AGE_LABELS, AGE_RANGES, type AgeRange } from "../../lib/matching";
+import type { GateStep } from "../../lib/useGuardianGate";
 
 /**
  * The under-18 form: a parent or guardian confirms who they are, agrees to the
@@ -64,12 +66,21 @@ export default function GuardianConsentModal({
   onClose,
   language,
   onRecorded,
+  step = "guardian",
+  onAge,
 }: {
   open: boolean;
   onClose: () => void;
   /** The language the young person chose, for read-aloud and the ledger. */
   language: Language | null;
   onRecorded?: () => void;
+  /**
+   * "age" asks how old they are first — for somebody who went straight to
+   * the providers without talking to TALK, who would have asked (see
+   * useGuardianGate).
+   */
+  step?: GateStep;
+  onAge?: (ageRange: AgeRange) => Promise<void>;
 }) {
   const { user, profile } = useAuth();
   const { read, stop, speakingId } = useReadAloud(language);
@@ -117,6 +128,10 @@ export default function GuardianConsentModal({
     } finally {
       setSaving(false);
     }
+  }
+
+  if (step === "age" && onAge) {
+    return <AgeQuestion open={open} onClose={close} onAge={onAge} />;
   }
 
   const spoken = [
@@ -216,6 +231,82 @@ export default function GuardianConsentModal({
         />
 
         {error ? <Alert tone="crisis">{error}</Alert> : null}
+      </div>
+    </Modal>
+  );
+}
+
+/**
+ * "How old are you?", asked once, before the first message or booking, of a
+ * patient who has not told TALK. Six answers, one tap. Nothing else is asked:
+ * everything TALK would have learned stays theirs to tell a provider, or not.
+ */
+function AgeQuestion({
+  open,
+  onClose,
+  onAge,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onAge: (ageRange: AgeRange) => Promise<void>;
+}) {
+  const [saving, setSaving] = useState<AgeRange | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  async function choose(range: AgeRange) {
+    if (saving) return;
+    setSaving(range);
+    setError(null);
+    try {
+      await onAge(range);
+    } catch {
+      setError("That did not save. Check the connection and try again.");
+    } finally {
+      setSaving(null);
+    }
+  }
+
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      variant="dialog"
+      title="How old are you?"
+      description="Providers need to know before they meet somebody under 18. We only ask once."
+      footer={
+        <div className="flex justify-start">
+          <Button variant="ghost" withArrow={false} onClick={onClose}>
+            Not now
+          </Button>
+        </div>
+      }
+    >
+      <div className="space-y-5">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          {AGE_RANGES.map((range) => (
+            <button
+              key={range}
+              type="button"
+              disabled={saving !== null}
+              onClick={() => void choose(range)}
+              className="h-12 rounded-full border-[1.5px] border-[var(--border)] text-[14px] font-medium transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 disabled:opacity-60"
+            >
+              {saving === range ? "Saving…" : AGE_LABELS[range]}
+            </button>
+          ))}
+        </div>
+        {error ? <Alert tone="crisis">{error}</Alert> : null}
+        <p className="text-[12.5px] leading-relaxed text-[var(--muted)]">
+          If you are in danger right now, call{" "}
+          <a href="tel:117" className="underline underline-offset-2">
+            117
+          </a>{" "}
+          for the police or{" "}
+          <a href="tel:116" className="underline underline-offset-2">
+            116
+          </a>{" "}
+          for an ambulance. These calls are free.
+        </p>
       </div>
     </Modal>
   );

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { TALK, talkHref } from "../../lib/talkDoorway";
 import { isLeaving } from "../../lib/signOutFlow";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "../AuthProvider";
@@ -10,15 +9,16 @@ import LogoLoader from "../ui/LogoLoader";
 import { ADMIN_NAV, PATIENT_NAV, PROVIDER_NAV, PROVIDER_PENDING_NAV } from "../../lib/nav";
 import { useUnreadCount } from "../../lib/useUnread";
 import { useStaffQueues } from "../../lib/useStaffQueues";
+import { signInHref } from "../../lib/routing";
 
 /**
  * Gate + chrome for the signed-in app, both sides of it.
  *
- * Three things have to be true before a screen here renders: auth has settled,
- * someone is signed in, and — for a patient — they have finished onboarding.
- * Each failure routes somewhere specific rather than to a generic bounce,
- * because "you are signed out" and "you have not finished setting up" need
- * different answers.
+ * Two things have to be true before a screen here renders: auth has settled,
+ * and someone is signed in. A provider not yet approved is held to their
+ * application. A patient is NOT held anywhere: talking to TALK is one way to
+ * begin, never a toll gate in front of the providers (2026-12-18). Somebody
+ * who signs up and goes straight to booking gets every screen.
  *
  * Patients and providers share this gate and this shell, and differ only in
  * which navigation they get. The alternative — a second route group with its
@@ -35,16 +35,6 @@ function Splash({ label }: { label: string }) {
       <LogoLoader label={label} />
     </div>
   );
-}
-
-/**
- * What somebody can reach before Talk has got to know them. Paying gates the
- * conversation with Talk — never the free tools, and never their own account:
- * somebody who made an account and chose not to pay must still be able to
- * export or delete it.
- */
-function openBeforeOnboarding(pathname: string): boolean {
-  return ["/settings", "/mood", "/journal"].some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
 /**
@@ -76,23 +66,15 @@ export default function AppGate({ children }: { children: React.ReactNode }) {
         router.replace("/");
         return;
       }
-      // To Talk, who signs them in, carrying the attempted path so a person
-      // who is already set up comes straight back here afterwards.
-      router.replace(talkHref({ signIn: true, next: pathname }));
+      // To the sign-in page, carrying the attempted path so they come
+      // straight back here afterwards.
+      router.replace(signInHref(pathname));
       return;
     }
 
     // Signed in but no document yet — the Firestore write is still in flight
     // on a fresh sign-up. Wait for it.
     if (!profile) return;
-
-    // Onboarding is a conversation with Talk; no PATIENT reaches the app until
-    // she has learned what they need. A provider has no intake to do — sending
-    // them to /talk would ask a clinician what brings them here today, and
-    // then file the answer as their own case notes.
-    if (profile.role === "patient" && !profile.onboarded && !openBeforeOnboarding(pathname)) {
-      router.replace(TALK);
-    }
 
     // A provider not yet approved has one job here, and it is the application.
     if (profile.role === "provider" && !profile.verified && !openBeforeApproval(pathname)) {
@@ -105,9 +87,6 @@ export default function AppGate({ children }: { children: React.ReactNode }) {
   if (!profile) return <Splash label="Loading your profile" />;
 
   const isProvider = profile.role === "provider";
-  if (profile.role === "patient" && !profile.onboarded && !openBeforeOnboarding(pathname)) {
-    return <Splash label="Taking you to TALK" />;
-  }
   if (isProvider && !profile.verified && !openBeforeApproval(pathname)) {
     return <Splash label="Opening your application" />;
   }

@@ -1,11 +1,12 @@
 import { redirect } from "next/navigation";
 
 /**
- * Onboarding is no longer a form. A new person meets Talk, who learns what
- * they need by conversation, in their own language — see app/talk.
+ * Onboarding is no longer a step of its own. The dashboard offers somebody
+ * new both ways to begin — choose a provider, or talk to TALK first — and
+ * the app gate sends anybody signed out to sign in on the way.
  *
  * Kept as a redirect so old links and bookmarks still land somewhere useful.
  */
 export default function OnboardingPage() {
-  redirect("/talk");
+  redirect("/dashboard");
 }
