@@ -388,14 +388,14 @@ function TwoWaysToBegin() {
           <span className="arch h-11 w-10 rounded-b-lg bg-[var(--accent)] text-white flex items-center justify-center">
             <IconPeople />
           </span>
-          <h3 className="font-display mt-5 text-[20px] font-medium">Choose a provider yourself</h3>
+          <h3 className="font-display mt-5 text-[20px] font-medium">Book a provider directly</h3>
           <p className="mt-2 flex-1 text-[13.5px] text-[var(--muted)] leading-relaxed">
-            Every provider here has been checked by our team. Read about them, send a message, or book a
-            session straight away.
+            Choose from providers our team has checked. Pick a time and book a session straight away, or
+            send them a message first.
           </p>
           <div className="mt-5">
             <Button href="/matches" size="sm">
-              See providers
+              Choose a provider
             </Button>
           </div>
         </Card>

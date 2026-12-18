@@ -10,7 +10,7 @@
  * a tab when it parses a URL, so "/<TAB>/evil.example" becomes another site.
  */
 
-import { afterSignIn, homeFor, safeNext } from "../app/lib/routing.ts";
+import { afterSignIn, homeFor, safeNext, signInHref } from "../app/lib/routing.ts";
 import type { UserDoc } from "../app/lib/models.ts";
 
 let failures = 0;
@@ -53,8 +53,9 @@ const patient = (onboarded: boolean) => ({ role: "patient", onboarded }) as unkn
 const provider = (verified: boolean) => ({ role: "provider", verified }) as unknown as UserDoc;
 const admin = { role: "admin", onboarded: false } as unknown as UserDoc;
 
-check("signed out: home is Talk", homeFor(null) === "/talk");
-check("a new patient's home is Talk", homeFor(patient(false)) === "/talk");
+// TALK is optional (2026-12-18): nobody is routed to her who did not ask.
+check("signed out: home is the sign-in page", homeFor(null) === "/sign-in");
+check("a new patient's home is the dashboard, not Talk", homeFor(patient(false)) === "/dashboard");
 check("an onboarded patient's home is the dashboard", homeFor(patient(true)) === "/dashboard");
 check("a verified provider's home is messages", homeFor(provider(true)) === "/chats");
 check("a provider not yet approved goes to their application", homeFor(provider(false)) === "/apply");
@@ -64,7 +65,13 @@ check("staff's home is the overview", homeFor(admin) === "/admin");
 check("someone set up goes where they were heading", afterSignIn(patient(true), "/settings") === "/settings");
 check("a provider goes where they were heading", afterSignIn(provider(true), "/chats/abc") === "/chats/abc");
 check("staff go where they were heading", afterSignIn(admin, "/admin/users") === "/admin/users");
-check("someone new meets Talk first, whatever next says", afterSignIn(patient(false), "/settings") === "/talk");
+check("someone new goes where they were heading", afterSignIn(patient(false), "/providers/abc") === "/providers/abc");
+check("someone new can go straight to booking", afterSignIn(patient(false), "/book/abc") === "/book/abc");
+check("someone new with nowhere to go lands on the dashboard", afterSignIn(patient(false), null) === "/dashboard");
+check("someone new is never sent to /talk by next", afterSignIn(patient(false), "/talk") === "/dashboard");
+check("sign-in carries where they were heading", signInHref("/book/abc") === "/sign-in?next=%2Fbook%2Fabc");
+check("sign-in drops a next that leaves the site", signInHref("//evil.example") === "/sign-in");
+check("sign-in with nowhere to go", signInHref(null) === "/sign-in");
 for (const loop of ["/talk", "/talk?signin=1", "/sign-in", "/sign-in?next=/x", "/sign-up"]) {
   check(`never sent back to ${loop} (no loop)`, afterSignIn(patient(true), loop) === "/dashboard");
 }

@@ -502,7 +502,7 @@ export const SECTIONS = {
           "Private conversations with TALK and qualified providers, in English, Wolof, Mandinka or Pulaar. Culturally rooted care, for everyone.",
         ),
         startLabel: text("Start button", 40, "Begin with TALK"),
-        secondary: link("Second button", { label: "Meet providers", href: "/providers" }),
+        secondary: link("Second button", { label: "Book a session", href: "/providers" }),
         images: group("The three arches", {
           left: image("Left arch", {
             src: "/people/hero-phone.webp",

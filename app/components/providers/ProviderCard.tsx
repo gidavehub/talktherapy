@@ -139,8 +139,10 @@ export default function ProviderCard({
    *
    * Signed-in surfaces pass this and it opens the CONVERSATION with the
    * provider — the point of the whole product is the hand-off to a person.
-   * The public directory omits it: a visitor who is not signed in has nobody
-   * to open a conversation as, and books instead.
+   * "Book session" sits right beside it, so booking is one tap from the card
+   * too, never a detour through the profile or TALK (2026-12-18). The public
+   * directory omits it: a visitor who is not signed in has nobody to open a
+   * conversation as, and books instead.
    */
   onOpen?: (profile: ProviderProfile) => void;
 }) {
@@ -190,6 +192,16 @@ export default function ProviderCard({
     </Link>
   );
 
+  /** Signed in: straight to picking a time, beside Message. */
+  const book = onOpen ? (
+    <Link
+      href={`/book/${profile.uid}`}
+      className="inline-flex items-center justify-center rounded-full border-[1.5px] border-[var(--dark)] font-medium transition-colors hover:bg-[var(--dark)] hover:text-[var(--cream)]"
+    >
+      Book session
+    </Link>
+  ) : null;
+
   // One detail for the tile: why they were suggested, or what they help with.
   const highlight = reasons?.[0] ?? shown[0] ?? null;
 
@@ -221,7 +233,10 @@ export default function ProviderCard({
             </span>
           </div>
         ) : null}
-        <div className="mt-auto pt-3 [&>*]:h-9 [&>*]:w-full [&>*]:text-[13px]">{action}</div>
+        <div className="mt-auto space-y-2 pt-3 [&>*]:h-9 [&>*]:w-full [&>*]:text-[13px]">
+          {action}
+          {book}
+        </div>
         {speaker ? <div className="absolute right-2 top-2 [&>button]:h-8 [&>button]:w-8">{speaker}</div> : null}
       </div>
 
@@ -298,14 +313,26 @@ export default function ProviderCard({
       ) : null}
 
       <div className="mt-auto grid grid-cols-2 gap-3 pt-6">
+        {book ? (
+          <div className="[&>*]:h-11 [&>*]:w-full [&>*]:text-[14px]">{book}</div>
+        ) : (
+          <Link
+            href={`/providers/${profile.uid}`}
+            className="inline-flex h-11 items-center justify-center rounded-full border-[1.5px] border-[var(--dark)] text-[14px] font-medium transition-colors hover:bg-[var(--dark)] hover:text-[var(--cream)]"
+          >
+            View profile
+          </Link>
+        )}
+        <div className="[&>*]:h-11 [&>*]:w-full [&>*]:text-[14px]">{action}</div>
+      </div>
+      {book ? (
         <Link
           href={`/providers/${profile.uid}`}
-          className="inline-flex h-11 items-center justify-center rounded-full border-[1.5px] border-[var(--dark)] text-[14px] font-medium transition-colors hover:bg-[var(--dark)] hover:text-[var(--cream)]"
+          className="mt-3 self-center text-[13px] text-[var(--muted)] underline underline-offset-4 hover:text-[var(--foreground)]"
         >
           View profile
         </Link>
-        <div className="[&>*]:h-11 [&>*]:w-full [&>*]:text-[14px]">{action}</div>
-      </div>
+      ) : null}
       </div>
     </motion.div>
   );
